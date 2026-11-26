@@ -24,6 +24,10 @@ final class Renderer: NSObject, WKNavigationDelegate {
         print("load failed: \(error)"); exit(1)
     }
 
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        print("load failed: \(error)"); exit(1)
+    }
+
     func snapshot(_ webView: WKWebView) {
         let config = WKSnapshotConfiguration()
         config.rect = CGRect(origin: .zero, size: size)

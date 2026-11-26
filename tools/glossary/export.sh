@@ -5,7 +5,9 @@
 #
 #   tools/glossary/export.sh [path to the Tatami app repo]
 #
-# The app repo defaults to ~/Documents/Tatami. Then run tools/build.py to
+# The app repo defaults to ~/Documents/Tatami: content goes in on main and is
+# merged into Tatami 2.0 from there, so main has it first. The commit it was
+# read from is recorded in terms.json ("source"). Then run tools/build.py to
 # write the glossary pages and the sitemap.
 set -e
 here="${0:A:h}"
@@ -25,9 +27,15 @@ swiftc -O -o "$work/export" \
     "$work/main.swift"
 "$work/export" "$here/terms.json"
 
-python3 - "$here/terms.json" <<'PY'
+commit=$(git -C "$app" log -1 --format='%h %cs' -- Tatami/Content 2>/dev/null || true)
+python3 - "$here/terms.json" "$commit" <<'PY'
 import json, sys
-d = json.load(open(sys.argv[1]))
+path, commit = sys.argv[1], sys.argv[2]
+d = json.load(open(path))
+d["source"] = f"Tatami/Content at {commit}" if commit else "Tatami/Content"
+with open(path, "w") as f:
+    json.dump(d, f, indent=1, sort_keys=True, ensure_ascii=False)
+    f.write("\n")
 print(f"{len(d['terms'])} terms, {len(d['kodokan100'])} Kodokan techniques, "
-      f"{len(d['danGrades'])} dan grade notes -> {sys.argv[1]}")
+      f"{len(d['danGrades'])} dan grade notes, from {d['source']} -> {path}")
 PY

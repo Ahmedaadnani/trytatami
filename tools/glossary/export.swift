@@ -64,4 +64,7 @@ let export: [String: Any] = [
 ]
 
 let data = try JSONSerialization.data(withJSONObject: export, options: [.prettyPrinted, .sortedKeys])
-FileManager.default.createFile(atPath: CommandLine.arguments[1], contents: data)
+guard FileManager.default.createFile(atPath: CommandLine.arguments[1], contents: data) else {
+    print("Couldn't write \(CommandLine.arguments[1])")
+    exit(1)
+}

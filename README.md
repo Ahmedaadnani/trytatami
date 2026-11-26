@@ -26,7 +26,7 @@ python3 tools/build.py --refresh-app-facts   # also re-read the App Store rating
 
 ## The glossary
 
-One page per term on the app's syllabus (techniques, words and the Name Decoder's name parts), plus the Kodokan 100 techniques that aren't in the kyu syllabus, and a few topic pages (the Judo Code, referee signals, on the mat, the kata, the Kodokan 100). Variants of a move (Juji-gatame's entries, the four Kumi-kata grips, turnovers) and the escapes, combinations and contest rules appear on the pages of the moves they belong to. The index at `/glossary/` lists everything A to Z within the app's Library kinds.
+One page per term on the app's syllabus (techniques, words and the Name Decoder's name parts), plus the Kodokan 100 techniques that aren't in the kyu syllabus, and a few topic pages (the Judo Code, referee signals, on the mat, the kata, the Kodokan 100, dan grades). Variants of a move (Juji-gatame's entries, the four Kumi-kata grips, turnovers) and the escapes, combinations and contest rules appear on the pages of the moves they belong to. The index at `/glossary/` lists everything A to Z within the app's Library kinds.
 
 Text only: the technique photos are licensed for the app, not the web. No technique breakdowns either: those are part of Tatami Unlimited.
 
@@ -45,4 +45,4 @@ Every App Store link carries `data-ct="…"`, a campaign name, and gets its URL 
 
 ## Search
 
-`robots.txt` points at `sitemap.xml`. Each page has its own title, description and canonical URL, Open Graph and Twitter tags, and JSON-LD: `MobileApplication` and `WebSite` on the home page, `DefinedTerm` / `DefinedTermSet` and breadcrumbs in the glossary. The Smart App Banner (`apple-itunes-app`) is on every page; on a technique's page it passes `tatami://move?…` so the app can open that move.
+`robots.txt` points at `sitemap.xml`. Each page has its own title, description and canonical URL, Open Graph and Twitter tags, and JSON-LD: `MobileApplication` (price from the App Store; no rating, since Google only allows ratings collected and shown on the site) and `WebSite` on the home page, `DefinedTerm` / `DefinedTermSet` and breadcrumbs in the glossary. The Smart App Banner (`apple-itunes-app`) is on every page; on a technique's page it passes `tatami://move?…` so the app can open that move.

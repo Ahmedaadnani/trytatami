@@ -27,6 +27,7 @@ import html
 import json
 import pathlib
 import re
+import shutil
 import sys
 import urllib.parse
 import urllib.request
@@ -136,7 +137,9 @@ def common_head():
 
 def header(path):
     def current(href):
-        return ' aria-current="page"' if path == href or (href != "/" and path.startswith(href)) else ""
+        if path == href:
+            return ' aria-current="page"'
+        return ' aria-current="true"' if href != "/" and path.startswith(href) else ""   # a page inside it
     return "\n".join([
         '<header class="site-header wrap">',
         '  <a class="brand" href="/">',
@@ -232,7 +235,8 @@ class Page:
 
     def kicker(self):
         topic = {"name-part": "Name decoder", "judo-code": "Judo Code", "signals": "Referee signals",
-                 "on-the-mat": "Contest procedure", "kata": "Kata", "kodokan-100": "Dan grades"}.get(self.topic)
+                 "on-the-mat": "Contest procedure", "kata": "Kata", "kodokan-100": "Kodokan 100",
+                 "dan-grades": "Dan grades"}.get(self.topic)
         return f"{BELTS[self.belt] if not self.black_only else 'Black Belt'} · " + (
             topic or (self.noun.capitalize() if self.noun else "Word"))
 
@@ -248,7 +252,9 @@ def family_singular(family_english):
     return s[0].lower() + s[1:]
 
 
-def technique_noun(kind, english, family=None):
+def technique_noun(kind, name, english, family=None):
+    """What a move is, from the app's kind and, for submissions, its Kodokan
+    family or its name: "-jime" is a strangle."""
     low = english.lower()
     if kind == "throws":
         return "throw"
@@ -256,11 +262,22 @@ def technique_noun(kind, english, family=None):
         return "hold"
     if kind == "breakfalls":
         return "breakfall"
-    if "strangle" in low or family == "Shime-waza":
+    if family == "Shime-waza" or (family is None and name.lower().endswith("jime")):
         return "strangle"
-    if "arm" in low or family is None:
+    if family == "Kansetsu-waza":
+        return "armlock" if "arm" in low else "joint lock"
+    if family is None and "lock" in low:
         return "armlock"
-    return "lock"
+    return "submission"   # San-gaku-osae-gatame: a strangle and a hold-down
+
+
+NOUN_JAPANESE = {"throw": "Nage-waza", "hold": "Osaekomi-waza", "breakfall": "Ukemi", "strangle": "Shime-waza",
+                 "armlock": "Kansetsu-waza", "joint lock": "Kansetsu-waza", "submission": "Katame-waza",
+                 "turnover": "Osaekomi-waza"}
+
+
+def article(word):
+    return "an" if word[0] in "aeiou" else "a"
 
 
 def build_glossary(data):
@@ -275,6 +292,11 @@ def build_glossary(data):
         pages[page.slug] = page
         by_name.setdefault(page.name.lower(), page)
         return page
+
+    def page_named(name):
+        """A page by its own name, not by another spelling of it."""
+        page = by_name.get(name.lower())
+        return page if page and page.name.lower() == name.lower() else None
 
     def kind_of(t):
         c = t["category"]
@@ -303,8 +325,8 @@ def build_glossary(data):
         r = t["romaji"]
         if r.startswith("Turnover") or r.startswith("Arm roll") or " – " in r or re.search(r" \(.+\)$", r):
             continue
-        if r.lower() in by_name:   # the same move again at a later belt
-            by_name[r.lower()].belts.append((t["beltId"], t["english"]))
+        if page_named(r):   # the same move again at a later belt
+            page_named(r).belts.append((t["beltId"], t["english"]))
             continue
         page = add(Page(slugify(r), r, t["english"], kind))
         page.belts.append((t["beltId"], None))
@@ -337,7 +359,7 @@ def build_glossary(data):
                 continue
             base, note = m.group(1), m.group(2)
             if note.endswith("Belt"):   # "Randori (Blue Belt)": the same word again
-                by_name[base.lower()].belts.append((t["beltId"], t["english"]))
+                page_named(base).belts.append((t["beltId"], t["english"]))
             else:
                 folded.append((t, base, "grips" if base == "Kumi-kata" else "variants"))
 
@@ -358,7 +380,10 @@ def build_glossary(data):
         if page:
             page.dan = k
             if k["name"].lower() != page.name.lower():
-                page.also.append((k["name"], "the Kodokan’s name"))
+                note = "the Kodokan’s name"
+                if k["name"] == "Seoi-nage":   # Nage-no-kata's Seoi-nage is one-handed: see build below
+                    note += "; Nage-no-kata’s Seoi-nage is done one-handed, like Ippon-seoi-nage"
+                page.also.append((k["name"], note))
             if not page.videos:
                 page.videos = k["videos"]
             continue
@@ -470,8 +495,10 @@ def build_glossary(data):
             item_page, items, what = shido, shido_items, text[:-len(": shido")]
         elif text.endswith(": hansoku-make"):
             item_page, items, what = hansoku, hansoku_items, text[:-len(": hansoku-make")]
-        else:
+        elif t["romaji"] in ("Third shido", "Direct hansoku-make"):   # both end in hansoku-make
             item_page, items, what = hansoku, hansoku_items, text
+        else:
+            raise SystemExit(f"Contest rule {t['romaji']!r}: is it a shido or hansoku-make? ({text})")
         sid = slugify(t["romaji"])
         href = target.path if target else None
         items.append(dict(sid=sid, name=t["romaji"], what=ensure_stop(what), belt=t["beltId"], href=href))
@@ -493,15 +520,21 @@ def build_glossary(data):
             target = by_name["ippon-seoi-nage"] if name == "Seoi-nage" else by_name[name.lower()]
             note = " Done one-handed, Ippon-seoi-nage style." if name == "Seoi-nage" else ""
             items.append(dict(name=name, what=f"{target.english}.{note}", href=target.path, belt=target.belt))
-            target.kata.append((nage, f"Set {set_no} ({s['family']}), throw {n} of 15"))
+            called = f", where it’s called {name}" if name.lower() != target.name.lower() else ""
+            target.kata.append((nage, f"Set {set_no} ({s['family']}), throw {n} of 15{called}"))
         nage.sections.append(Section(slugify(s["family"]), f"Set {set_no} · {s['family']} · {s['english']}",
                                      items, ordered=True, start=n - len(items) + 1))
         index_rows.append(("code", f"{s['family']} set", f"Nage-no-kata set {set_no}: {', '.join(s['throws'])}",
                            6, f"{nage.path}#{slugify(s['family'])}"))
+    if n != 15:
+        raise SystemExit(f"Nage-no-kata has {n} throws in terms.json, not 15")
     nage.summary = ("Nage-no-kata is the Kodokan’s forms of throwing: 15 throws, done in pairs on both sides, in "
                     "five sets of three. It’s on the Brown Belt syllabus, and the full kata is needed for 1st Dan.")
     nage.cta_line = "Nage-no-kata is in Tatami at Brown Belt, and in Black Belt with all 15 throws in order."
 
+    # Katame-no-kata's sets come from the app's own lines ("Katame-no-kata set 1:
+    # Kesa-gatame, …"), so check all 15 are there and every one has a page.
+    katame_count = 0
     for t in knowledge("Kata"):
         m = re.match(r"Katame-no-kata set (\d): (.+)$", t["english"])
         if not m:
@@ -511,13 +544,16 @@ def build_glossary(data):
         items = []
         for name in names:
             target = by_name.get(name.lower())
-            items.append(dict(name=name, what=f"{target.english}." if target else "",
-                              href=target.path if target else None, belt=target.belt if target else 6))
-            if target:
-                target.kata.append((katame, f"Set {set_no} ({family})"))
+            if target is None:
+                raise SystemExit(f"Katame-no-kata's {name!r} has no glossary page")
+            katame_count += 1
+            items.append(dict(name=name, what=f"{target.english}.", href=target.path, belt=target.belt))
+            target.kata.append((katame, f"Set {set_no} ({family})"))
         katame.sections.append(Section(slugify(family), f"Set {set_no} · {family} · "
                                        f"{data['familyEnglish'].get(family, '')}", items, ordered=True))
         index_rows.append(("code", t["romaji"], t["english"], 6, f"{katame.path}#{slugify(family)}"))
+    if katame_count != 15:
+        raise SystemExit(f"Katame-no-kata has {katame_count} techniques in terms.json, not 15")
     for t in knowledge("Kata"):
         if not t["romaji"].endswith(" set") and t["romaji"] not in ("Kata", "Nage-no-kata", "Katame-no-kata"):
             index_rows.append(("code", t["romaji"], t["english"], 6, kata.path))
@@ -540,11 +576,36 @@ def build_glossary(data):
             items.append(dict(name=k["name"], what=f"{k['english']} · {k['family']}", href=target.path,
                               belt=target.belt))
         kodokan.sections.append(Section(f"dan-{d}", f"{ORDINAL[d]} Dan set", items, linked_rows=True))
+    if len(data["kodokan100"]) != 100:
+        raise SystemExit(f"The Kodokan 100 has {len(data['kodokan100'])} techniques in terms.json")
     kodokan_note = next(t for t in data["danGrades"] if t["romaji"] == "Kodokan 100")
     kodokan.summary = ensure_stop(kodokan_note["english"].replace("The BJA", "British Judo"))
     kodokan.cta_line = ("Black Belt in Tatami is built on the Kodokan 100: each dan set’s throws and groundwork, "
                         "with photos and the Kodokan’s own videos.")
-    index_rows.append(("code", "Kodokan 100", kodokan.english, 7, kodokan.path))
+
+    # Dan grades: Black Belt's first lesson in the app, 1st to 5th Dan as
+    # British Judo (the BJA) grades them.
+    dan = add(Page("dan-grades", "Dan grades", "The black belt grades, 1st Dan to 5th Dan", "code"))
+    dan.black_only = True
+    dan.topic = "dan-grades"
+    first, later = [], []
+    for t in data["danGrades"]:
+        sid = slugify(t["romaji"])
+        what = ensure_stop(t["english"].replace("The BJA", "British Judo"))
+        if t["romaji"] == "Kodokan 100":
+            (later if later else first).append(dict(name=t["romaji"], what=what, href=kodokan.path))
+            continue   # the Kodokan 100 page's own row stands for it in the index
+        if t["romaji"] == "Nidan" or later:
+            later.append(dict(sid=sid, name=t["romaji"], what=what))
+        else:
+            first.append(dict(sid=sid, name=t["romaji"], what=what))
+        index_rows.append(("code", t["romaji"], t["english"], 7, f"{dan.path}#{sid}"))
+    dan.sections.append(Section("first-dan", "1st Dan (Shodan)", first))
+    dan.sections.append(Section("second-to-fifth-dan", "2nd to 5th Dan", later))
+    dan.summary = ("The black belt grades, from Shodan (1st Dan) to Godan (5th Dan), and how you reach them under "
+                   "British Judo’s (BJA) dan grade syllabus: the competitive and technical routes, the exams and "
+                   "the kata for each grade.")
+    dan.cta_line = "Dan Grades is Black Belt’s first lesson in Tatami: both routes, from 1st to 5th Dan."
 
     # Escapes, combinations and counters: on the page of each move they name.
     names_for_matching = sorted(
@@ -575,17 +636,24 @@ def build_glossary(data):
                 pages_in.append(page)
         return pages_in
 
-    combos, escapes = {}, {}
+    # An escape names the hold it gets out of ("Kesa-gatame escape – …") or,
+    # after an arrow, the hold it ends in ("Escape through legs → Kesa-gatame").
+    lists = {"combinations": {}, "escapes": {}, "escapes-into": {}}
     for t in terms:
         kind = kind_of(t)
         if kind not in ("escapes", "combinations"):
             continue
         in_it = mentioned(t["romaji"])
-        sid = "escapes" if kind == "escapes" else "combinations"
+        href = None
         for page in in_it:
-            (escapes if kind == "escapes" else combos).setdefault(page.slug, []).append((t, in_it))
-        href = f"{in_it[0].path}#{sid}" if in_it else "/glossary/"
-        index_rows.append((kind, t["romaji"], t["english"], t["beltId"], href))
+            sid = "combinations"
+            if kind == "escapes":
+                ends_in = t["romaji"].split("→")[-1].strip().lower() if "→" in t["romaji"] else None
+                spellings = {page.name.lower()} | {a.lower() for a, _ in page.also}
+                sid = "escapes-into" if ends_in in spellings else "escapes"
+            lists[sid].setdefault(page.slug, []).append((t, in_it))
+            href = href or f"{page.path}#{sid}"
+        index_rows.append((kind, t["romaji"], t["english"], t["beltId"], href or "/glossary/"))
 
     def linked_name(name, in_it, here):
         """A combination's name with each other move in it linked."""
@@ -600,15 +668,14 @@ def build_glossary(data):
                     break
         return out
 
+    list_titles = {"escapes": "Escapes", "escapes-into": "Escapes into it",
+                   "combinations": "Combinations and counters"}
     for slug, page in pages.items():
-        if slug in escapes:
-            page.sections.append(Section("escapes", "Escapes", [
-                dict(name_html=linked_name(t["romaji"], in_it, page), what=t["english"], belt=t["beltId"])
-                for t, in_it in escapes[slug]]))
-        if slug in combos:
-            page.sections.append(Section("combinations", "Combinations and counters", [
-                dict(name_html=linked_name(t["romaji"], in_it, page), what=t["english"], belt=t["beltId"])
-                for t, in_it in combos[slug]]))
+        for sid in ("escapes", "escapes-into", "combinations"):
+            if slug in lists[sid]:
+                page.sections.append(Section(sid, list_titles[sid], [
+                    dict(name_html=linked_name(t["romaji"], in_it, page), what=t["english"], belt=t["beltId"])
+                    for t, in_it in lists[sid][slug]]))
         for sid in ("turnovers", "variants", "entries", "grips"):
             if (slug, sid) in folded_sections:
                 page.sections.append(Section(sid, section_titles[sid], [
@@ -619,31 +686,41 @@ def build_glossary(data):
     def parts_of(name):
         return [p for p in re.split(r"[- ]", name) if p]
 
+    def readable(spelling):
+        ps = parts_of(spelling)
+        return len(ps) >= 2 and all(w.lower() in part_meaning for w in ps)
+
+    # Each move is read in its own spelling or, if that has a word the decoder
+    # doesn't know, another spelling it goes by: Osoto-otoshi as O-soto-otoshi.
+    for page in pages.values():
+        page.parts, page.read_as = [], page.name
+        if page.kind in TECHNIQUE_KINDS:
+            spellings = [page.name] + [a for a, _ in page.also]
+            page.read_as = next((s for s in spellings if readable(s)), page.name)
+            page.parts = [(w, part_meaning.get(w.lower())) for w in parts_of(page.read_as)]
+
     technique_pages = [p for p in pages.values() if p.kind in TECHNIQUE_KINDS and " " not in p.name]
+
+    def words_in(p):
+        return {w.lower() for s in [p.name] + [a for a, _ in p.also] for w in parts_of(s)}
+
     for page in pages.values():
         if page.topic != "name-part":
             continue
         spellings = {s.strip().lower() for s in page.name.split("/")}
-        uses = sorted((p for p in technique_pages if any(w.lower() in spellings for w in parts_of(p.name))),
-                      key=lambda p: p.name.lower())
+        uses = sorted((p for p in technique_pages if words_in(p) & spellings), key=lambda p: p.name.lower())
         page.uses = uses
         page.decode = None
         example = (page.example or "").lower()
-        readable = [p for p in uses if len(parts_of(p.name)) >= 2
-                    and all(w.lower() in part_meaning for w in parts_of(p.name))]
-        if readable:
+        candidates = [p for p in uses if readable(p.read_as)]
+        if candidates:
             def rank(p):
                 at = example.find(p.name.lower())
-                return (at < 0, -len(parts_of(p.name)), at, p.name.lower())
-            best = min(readable, key=rank)
-            page.decode = (best, parts_of(best.name))
+                return (at < 0, -len(parts_of(p.read_as)), at, p.name.lower())
+            best = min(candidates, key=rank)
+            page.decode = (best, parts_of(best.read_as))
         page.sections.append(Section("in-these-names", "In these names", [
             dict(name=p.name, what=p.english, href=p.path, belt=p.belt) for p in uses], linked_rows=True))
-
-    for page in pages.values():
-        page.parts = []
-        if page.kind in TECHNIQUE_KINDS:
-            page.parts = [(w, part_meaning.get(w.lower())) for w in parts_of(page.name)]
 
     # Related moves: same Kodokan family first, then moves sharing a word.
     for page in pages.values():
@@ -678,13 +755,15 @@ def describe(page):
     meaning = lower_first(page.english)
     if page.kind in TECHNIQUE_KINDS:
         family = page.dan["family"] if page.dan else None
-        page.noun = "turnover" if page.slug == "arm-roll" else technique_noun(page.kind, page.english, family)
-        a = "an" if page.noun[0] in "aeiou" else "a"
+        page.noun = ("turnover" if page.slug == "arm-roll"
+                     else technique_noun(page.kind, page.name, page.english, family))
+        a = article(page.noun)
         fam = ""
         if page.dan:
-            fam_word = family_singular(page.dan["familyEnglish"])
-            fam_a = "an" if fam_word[0] in "aeiou" else "a"
-            fam = f"{fam_a} {fam_word} ({family}) in the {ORDINAL[page.dan['dan']]} Dan set"
+            # Groundwork families name what the move is (a strangle, an armlock, a joint lock).
+            fam_word = (page.noun if family in ("Shime-waza", "Kansetsu-waza")
+                        else family_singular(page.dan["familyEnglish"]))
+            fam = f"{article(fam_word)} {fam_word} ({family}) in the {ORDINAL[page.dan['dan']]} Dan set"
         if page.black_only:
             page.summary = f"{page.name} is one of the Kodokan 100, the techniques the Kodokan recognises: {fam}."
         else:
@@ -694,7 +773,7 @@ def describe(page):
         if page.dan and page.dan.get("explainOnly"):
             page.summary += " It’s banned in contests, so at a dan grading you explain it rather than show it."
         where = (f"one of the Kodokan 100 ({ORDINAL[page.dan['dan']]} Dan set)" if page.black_only
-                 else f"{a} judo {page.noun} on the {BELTS[page.belt]} syllabus")
+                 else f"a judo {page.noun} on the {BELTS[page.belt]} syllabus")
         extras = []
         known = [m for _, m in page.parts if m]
         if known:
@@ -702,7 +781,7 @@ def describe(page):
             extras.append("its name read word by word" if complete else "the words in its name")
         if any(s.sid == "combinations" for s in page.sections):
             extras.append("its combinations and counters")
-        if any(s.sid == "escapes" for s in page.sections):
+        if any(s.sid in ("escapes", "escapes-into") for s in page.sections):
             extras.append("its escapes")
         if page.videos:
             extras.append("the Kodokan’s video")
@@ -753,15 +832,18 @@ def describe(page):
                                "armlocks in order, in three sets of five, with the Kodokan’s videos."),
             "kata": ("What kata are in judo: set patterns of techniques, practised with a partner. Nage-no-kata and "
                      "Katame-no-kata, set by set."),
+            "dan-grades": ("Judo’s black belt grades, Shodan (1st Dan) to Godan (5th Dan), and how to reach them "
+                           "with British Judo: both routes, the exams and the kata."),
         }.get(page.topic if page.topic != "kata" else page.slug, page.summary)
     page.description = clip(description)
     title = f"{page.name} meaning: {meaning} | Tatami"
-    if page.topic in ("judo-code", "signals", "on-the-mat", "kata", "kodokan-100") or len(title) > 66:
+    if page.topic in ("judo-code", "signals", "on-the-mat", "kata", "kodokan-100", "dan-grades") or len(title) > 66:
         title = {
             "judo-code": "The Judo Code: its values, explained | Tatami",
             "signals": "Judo referee signals, explained | Tatami",
             "on-the-mat": "Entering and leaving the mat for a judo contest | Tatami",
             "kodokan-100": "The Kodokan 100: every technique, by dan set | Tatami",
+            "dan-grades": "Judo dan grades: Shodan to Godan | Tatami",
             "kata": {"kata": "Kata in judo: the forms, explained | Tatami",
                      "nage-no-kata": "Nage-no-kata: the 15 throws, in order | Tatami",
                      "katame-no-kata": "Katame-no-kata: the 15 techniques, in order | Tatami"}.get(page.slug),
@@ -773,9 +855,7 @@ def facts(page):
     rows = []
     kind_title = KINDS[page.kind][0]
     if page.kind in TECHNIQUE_KINDS:
-        japanese = {"throws": "Nage-waza", "holds": "Osaekomi-waza", "breakfalls": "Ukemi"}.get(page.kind)
-        if page.kind == "armlocks":
-            japanese = "Shime-waza" if page.noun == "strangle" else "Kansetsu-waza"
+        japanese = NOUN_JAPANESE[page.noun]
         rows.append(("Kind", f'<a href="/glossary/#{KINDS[page.kind][3]}">{e(page.noun.capitalize())}</a> · {e(japanese)}'))
     else:
         rows.append(("Kind", f'<a href="/glossary/#{KINDS[page.kind][3]}">{e(kind_title)}</a>'))
@@ -841,7 +921,7 @@ def page_head(title, description, url, og_type="website", og_image="/assets/og.j
         f'<meta property="og:type" content="{og_type}">',
         '<meta property="og:site_name" content="Tatami">',
         '<meta property="og:locale" content="en_GB">',
-        f'<meta property="og:title" content="{e(title.replace(" | Tatami", ""))}">',
+        f'<meta property="og:title" content="{e(re.sub(r" [|] Tatami( judo glossary)?$", "", title))}">',
         f'<meta property="og:description" content="{e(description)}">',
         f'<meta property="og:url" content="{e(url)}">',
         f'<meta property="og:image" content="{SITE}{og_image}">',
@@ -853,9 +933,13 @@ def page_head(title, description, url, og_type="website", og_image="/assets/og.j
     return "\n".join(lines) + ("\n" + extra if extra else "")
 
 
-def document(head, path, body):
+GENERATED = "<!-- Generated by tools/build.py from the app's content. Don't edit by hand. -->"
+
+
+def document(head, path, body, generated=True):
     return "\n".join([
         "<!doctype html>",
+        *([GENERATED] if generated else []),
         '<html lang="en-GB">',
         "<head>",
         head,
@@ -933,8 +1017,14 @@ def decode_html(page):
         else:
             cells.append(f'<span class="part"><span class="w">{e(w)}</span><span class="m">&nbsp;</span></span>')
     label = "Read the name" if complete else "Words in the name"
-    so = (f'<p class="so">So {e(page.name)} is the {e(" ".join(m[0] for _, m in page.parts))}.</p>' if complete
-          else "")
+    meanings = [m[0] for _, m in page.parts if m]
+    so = ""
+    # "So O-soto-gari is the major outer reap." Two-word names ("sweep hip") and
+    # words with two meanings ("hold or lock") don't read well, so they're left as parts.
+    if complete and len(page.parts) >= 3 and not any(" or " in m for m in meanings):
+        so = f'<p class="so">So {e(page.read_as)} is the {e(" ".join(meanings))}.</p>'
+    if page.read_as != page.name:
+        so += f'<p class="so">Read as {e(page.read_as)}, the way the Kodokan writes it.</p>'
     return (f'<section class="card decode" aria-labelledby="read-title"><h2 class="label" id="read-title">{label}</h2>'
             f'<p class="parts">{DOT.join(cells)}</p>{so}</section>')
 
@@ -1025,7 +1115,7 @@ def term_page(page, pages):
                 f'<p>{e(page.cta_line or "Tatami teaches the judo syllabus belt by belt, with quizzes and belt tests.")}</p>'
                 f'{badge("glossary-term")}'
                 '<p class="small">Free on the App Store, for iPhone and iPad.</p></div>')
-    if more:
+    if more and more[1]:
         title, items = more
         main.append(f'<div class="card aside-links"><h2 class="list-head"><span>{e(title)}</span></h2><ul class="rows">')
         for p in items:
@@ -1118,7 +1208,7 @@ def index_page(pages, rows):
 def replace_block(text, name, content, path):
     pattern = re.compile(r"<!-- build:%s -->.*?<!-- /build:%s -->" % (name, name), re.S)
     if not pattern.search(text):
-        return text
+        raise SystemExit(f"{path}: the <!-- build:{name} --> … <!-- /build:{name} --> markers are missing")
     return pattern.sub(lambda m: f"<!-- build:{name} -->\n{content}\n<!-- /build:{name} -->", text)
 
 
@@ -1138,13 +1228,12 @@ def app_facts_block():
         "sameAs": ["https://apps.apple.com/app/id" + APP_ID, "https://www.instagram.com/trytatami/",
                    "https://www.tiktok.com/@try_tatami"],
     }
-    if f.get("userRatingCount"):
-        app["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": f["averageUserRating"],
-                                  "ratingCount": f["userRatingCount"], "bestRating": 5, "worstRating": 1}
+    # No aggregateRating: Google only allows ratings collected on the site itself and
+    # shown on the page, and the App Store's (in app-facts.json) are neither.
     graph = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": SITE + "/#website", "name": "Tatami", "url": SITE + "/", "inLanguage": "en-GB"},
         app]}
-    note = (f"<!-- Price and rating from the App Store's public lookup ({f['storefront'].upper()} store), "
+    note = (f"<!-- Price and minimum iOS from the App Store's public lookup ({f['storefront'].upper()} store), "
             f"checked {f['checked']}. Refresh: python3 tools/build.py --refresh-app-facts -->")
     return f'{note}\n<script type="application/ld+json">\n{json_ld(graph)}\n</script>'
 
@@ -1172,9 +1261,12 @@ def sync_hand_pages(pages):
 
 
 def set_store_links(text):
+    """Every link with data-ct="campaign" gets app_store_url(campaign), whatever the attribute order."""
     def fix(m):
-        return f'href="{e(app_store_url(m.group(2)))}"{m.group(1)}'
-    return re.sub(r'href="https://apps\.apple\.com/[^"]*"(\s+data-ct="([a-z0-9-]+)")', fix, text)
+        tag = m.group(0)
+        campaign = re.search(r'\sdata-ct="([a-z0-9-]+)"', tag).group(1)
+        return re.sub(r'\shref="[^"]*"', f' href="{e(app_store_url(campaign))}"', tag, count=1)
+    return re.sub(r'<a\b[^>]*\sdata-ct="[a-z0-9-]+"[^>]*>', fix, text)
 
 
 # ─── Sitemap ────────────────────────────────────────────────────────────────
@@ -1186,8 +1278,14 @@ def write_sitemap(paths_and_files):
     entries = []
     for url_path, file in paths_and_files:
         text = (ROOT / file).read_text()
-        # The CSS version changes with any style edit; it isn't the page's content.
-        body = re.sub(r"style\.css\?v=[0-9a-f]+", "style.css", text)
+        # Only the page's own content counts: its title, description and <main>.
+        # The shared header and footer, the stylesheet's version, App Store links
+        # and the "checked" date of the app facts don't move its date.
+        title = re.search(r"<title>.*?</title>", text, re.S)
+        description = re.search(r'<meta name="description"[^>]*>', text)
+        main = re.search(r"<main\b.*?</main>", text, re.S)
+        body = "".join(m.group(0) for m in (title, description, main) if m)
+        body = re.sub(r'href="https://apps\.apple\.com/[^"]*"', "", body)
         digest = hashlib.sha256(body.encode()).hexdigest()[:16]
         date = old[url_path]["date"] if url_path in old and old[url_path]["hash"] == digest else today
         new[url_path] = {"hash": digest, "date": date}
@@ -1268,14 +1366,17 @@ def main():
     for page in pages.values():
         describe(page)
 
+    # Remove the pages of terms the app no longer has: only folders holding
+    # nothing but a page this script wrote.
     out_dir = ROOT / "glossary"
-    keep = {f"{p.slug}" for p in pages.values()}
+    keep = {p.slug for p in pages.values()}
     if out_dir.exists():
         for d in out_dir.iterdir():
-            if d.is_dir() and d.name not in keep:
-                for f in d.iterdir():
-                    f.unlink()
-                d.rmdir()
+            page_file = d / "index.html"
+            if (d.is_dir() and d.name not in keep and [f.name for f in d.iterdir()] == ["index.html"]
+                    and GENERATED in page_file.read_text()):
+                shutil.rmtree(d)
+                print(f"removed /glossary/{d.name}/ (no longer in the app's content)")
     out_dir.mkdir(exist_ok=True)
     (out_dir / "index.html").write_text(index_page(pages, rows))
     for page in pages.values():
