@@ -22,7 +22,7 @@ python3 tools/build.py                       # rebuild the glossary, sitemap and
 python3 tools/build.py --refresh-app-facts   # also re-read the App Store rating and price
 ```
 
-`build.py` checks every internal link and anchor, and warns about any character the Mincho subset doesn't have.
+`build.py` checks every internal link and anchor, and warns about any character the Mincho subset doesn't have. It also warns about placeholders left to fill in before a release, like the privacy page's `[the day Tatami 2.0 goes live]`; `python3 tools/build.py --release` fails while any are left.
 
 ## The glossary
 

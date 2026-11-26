@@ -1353,6 +1353,8 @@ PART_MEANING = {}
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--refresh-app-facts", action="store_true")
+    parser.add_argument("--release", action="store_true",
+                        help="fail if a page still has a placeholder such as [the day Tatami 2.0 goes live]")
     args = parser.parse_args()
     if args.refresh_app_facts:
         refresh_app_facts()
@@ -1401,7 +1403,14 @@ def main():
         print("not in the Mincho subset:", " ".join(sorted(missing)), file=sys.stderr)
     print(f"{len(pages)} glossary pages, {len(rows)} index rows, sitemap {len(listed)} URLs"
           + (f", {len(problems)} link problems" if problems else ""))
-    return 1 if problems else 0
+
+    # Words in square brackets are for filling in before a release, like the
+    # privacy page's "Last updated [the day Tatami 2.0 goes live]".
+    placeholders = [(f, m) for f in HAND_PAGES
+                    for m in re.findall(r"\[(?:the day|date|YOUR)[^\]]*\]", (ROOT / f).read_text())]
+    for f, m in placeholders:
+        print(f"{'NOT READY' if args.release else 'to fill in before release'}: {f} has {m}", file=sys.stderr)
+    return 1 if problems or (args.release and placeholders) else 0
 
 
 if __name__ == "__main__":
