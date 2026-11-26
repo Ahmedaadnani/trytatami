@@ -1,5 +1,48 @@
 # trytatami.com
 
-The website for Tatami, the app for learning the judo syllabus belt by belt: landing page, Privacy Policy, Terms of Use and Support. Static HTML and CSS served by GitHub Pages.
+The website for Tatami, the app for learning the judo syllabus belt by belt: the home page, a judo glossary built from the app's own content, Support, the Privacy Policy and the Terms of Use. Static HTML and CSS, served by GitHub Pages from `main`.
 
-The look follows the app and its App Store art: cream and charcoal, misty mountains (`assets/mountains.svg` and `assets/mountains-night.svg`, drawn from the app's `MountainRange` recipe), and a belt colour on the second line of each headline. App screenshots live in `assets/screens/`, the link preview in `assets/og.png`. The App Store badge is Apple's official artwork, embedded from Apple's marketing toolbox.
+## The look
+
+Tatami 2.0's ink style: warm paper (#F4EFE6) with a faint grain, ink (#1D1B18), one vermilion accent (#B23A26) for things to notice, and belt colours only to say which belt something is. Display type is Shippori Mincho B1 (SIL Open Font License, self-hosted subsets in `assets/fonts`, licence in `assets/fonts/OFL.txt`); text is the system sans. Dark mode follows `prefers-color-scheme`, with the app's own night colours. Everything is in `assets/style.css`.
+
+- `assets/logo-light.png` / `logo-dark.png`: the app icon (black 畳 on white by day, white on black at night), also the favicons. `apple-touch-icon.png` and `icon.png` are the light icon.
+- `assets/paper.png`: the app's paper grain, drawn at 80 px like the app's.
+- `assets/og.jpg` and `assets/og-glossary.jpg`: the 1200 × 630 share images. Their sources are `tools/og/*.html`; re-render with `tools/og/render.sh` (uses the Mac's WebKit).
+- `assets/screens/`: app screenshots (600 × 1304). Still the 1.x ones until the 2.0 set is ready.
+
+## Hand-written and generated pages
+
+`index.html`, `support/`, `privacy/`, `terms/` and `404.html` are written by hand. Inside them, the blocks between `<!-- build:NAME -->` and `<!-- /build:NAME -->` are filled in by `tools/build.py`: the shared head lines, the header, the footer, the home page's app facts (JSON-LD) and its glossary teaser. Edit everything else directly.
+
+`glossary/` and `sitemap.xml` are generated. Don't edit them by hand.
+
+```
+python3 tools/build.py                       # rebuild the glossary, sitemap and shared blocks
+python3 tools/build.py --refresh-app-facts   # also re-read the App Store rating and price
+```
+
+`build.py` checks every internal link and anchor, and warns about any character the Mincho subset doesn't have.
+
+## The glossary
+
+One page per term on the app's syllabus (techniques, words and the Name Decoder's name parts), plus the Kodokan 100 techniques that aren't in the kyu syllabus, and a few topic pages (the Judo Code, referee signals, on the mat, the kata, the Kodokan 100). Variants of a move (Juji-gatame's entries, the four Kumi-kata grips, turnovers) and the escapes, combinations and contest rules appear on the pages of the moves they belong to. The index at `/glossary/` lists everything A to Z within the app's Library kinds.
+
+Text only: the technique photos are licensed for the app, not the web. No technique breakdowns either: those are part of Tatami Unlimited.
+
+When the app's content changes (`Tatami/Content` in the app repo):
+
+```
+tools/glossary/export.sh ~/Documents/Tatami   # compiles the app's content files, writes tools/glossary/terms.json
+python3 tools/build.py
+```
+
+A page's `<lastmod>` in the sitemap only moves when that page's content changes (dates kept in `tools/glossary/lastmod.json`).
+
+## App Store links
+
+Every App Store link carries `data-ct="…"`, a campaign name, and gets its URL from `app_store_url()` in `tools/build.py`. Set `APP_STORE_PROVIDER_TOKEN` there (App Store Connect → App Analytics → Campaigns) and rebuild to turn them into campaign links. The badge is Apple's official artwork from Apple's marketing tools.
+
+## Search
+
+`robots.txt` points at `sitemap.xml`. Each page has its own title, description and canonical URL, Open Graph and Twitter tags, and JSON-LD: `MobileApplication` and `WebSite` on the home page, `DefinedTerm` / `DefinedTermSet` and breadcrumbs in the glossary. The Smart App Banner (`apple-itunes-app`) is on every page; on a technique's page it passes `tatami://move?…` so the app can open that move.

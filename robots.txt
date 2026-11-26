@@ -1,0 +1,6 @@
+# trytatami.com
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: https://trytatami.com/sitemap.xml

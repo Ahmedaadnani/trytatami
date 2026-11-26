@@ -1,0 +1,40 @@
+/* The share images (1200 x 630), in the site's ink look. Rendered by render.sh. */
+@font-face { font-family: "Mincho"; src: url("../../assets/fonts/shippori-mincho-b1-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Mincho"; src: url("../../assets/fonts/shippori-mincho-b1-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Mincho"; src: url("../../assets/fonts/shippori-mincho-b1-800.woff2") format("woff2"); font-weight: 800; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+body {
+  background: #F4EFE6 url("../../assets/paper.png"); background-size: 80px 80px;
+  color: #1D1B18; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.frame { position: relative; width: 1200px; height: 630px; padding: 64px 72px; display: flex; justify-content: space-between; gap: 48px; }
+.brand { display: flex; align-items: center; gap: 16px; font-family: "Mincho"; font-weight: 700; font-size: 38px; }
+.brand img { width: 60px; height: 60px; border-radius: 14px; box-shadow: 0 0 0 1px #DDD5C6; }
+.kicker { margin: 52px 0 0; font-size: 20px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26; }
+h1 { margin: 14px 0 0; font-family: "Mincho"; font-weight: 800; font-size: 100px; line-height: 1.02; letter-spacing: -0.01em; }
+.road { display: flex; width: 520px; height: 20px; margin-top: 40px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px #DDD5C6; }
+.road span { flex: 1; background-image: repeating-linear-gradient(0deg, rgba(40,28,10,0.16) 0 1px, transparent 1px 3px); }
+.road span + span { box-shadow: inset 2px 0 0 rgba(40,28,10,0.35); }
+.foot { margin-top: 18px; font-size: 24px; color: #5E584F; }
+.b0 { background-color: #FBF8F1; } .b1 { background-color: #C8372D; } .b2 { background-color: #E2B321; }
+.b3 { background-color: #DD7A2A; } .b4 { background-color: #3E8B4F; } .b5 { background-color: #2F5DA6; }
+.b6 { background-color: #7A5238; } .b7 { background-color: #1D1B18; }
+.icon { align-self: center; width: 330px; height: 330px; border-radius: 74px; box-shadow: 0 0 0 1px #DDD5C6, 0 30px 60px -30px rgba(60,45,20,0.45), 0 8px 24px rgba(60,45,20,0.10); }
+
+/* The glossary card on the right. */
+.card {
+  align-self: center; width: 430px; padding: 30px 32px; border-radius: 24px;
+  background: #FBF8F1; border: 1.5px solid #DDD5C6; box-shadow: 0 8px 24px rgba(60,45,20,0.10);
+}
+.card .k { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5E584F; }
+.card .k i { width: 22px; height: 8px; border-radius: 1px; background: #DD7A2A; }
+.card .name { margin-top: 14px; font-family: "Mincho"; font-weight: 800; font-size: 58px; line-height: 1.05; }
+.card .meaning { margin-top: 8px; font-family: "Mincho"; font-weight: 500; font-size: 30px; }
+.card .read { margin-top: 26px; padding-top: 20px; border-top: 1px solid #E4DCCD; display: flex; gap: 16px; align-items: flex-start; }
+.card .read div { display: flex; flex-direction: column; gap: 8px; }
+.card .read b { font-family: "Mincho"; font-weight: 700; font-size: 34px; line-height: 1; }
+.card .read span { font-size: 18px; color: #5E584F; }
+.card .read em { font-family: "Mincho"; font-style: normal; font-size: 34px; line-height: 1; color: #B9AF9F; }
+.card .read .here b { color: #B23A26; }

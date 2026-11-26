@@ -1,0 +1,682 @@
+{
+ "/": {
+  "date": "2026-11-26",
+  "hash": "9aff85b95660ed8c"
+ },
+ "/glossary/": {
+  "date": "2026-11-26",
+  "hash": "41a5e7e2fb5e59ba"
+ },
+ "/glossary/arm-roll/": {
+  "date": "2026-11-26",
+  "hash": "0cef2f6fd891a28c"
+ },
+ "/glossary/ashi-garami/": {
+  "date": "2026-11-26",
+  "hash": "7e94ab78c8e16516"
+ },
+ "/glossary/ashi-guruma/": {
+  "date": "2026-11-26",
+  "hash": "a12b3d4623e61ef2"
+ },
+ "/glossary/ashi/": {
+  "date": "2026-11-26",
+  "hash": "9a2cd5f8a242a91c"
+ },
+ "/glossary/barai-harai/": {
+  "date": "2026-11-26",
+  "hash": "dfd4286a7180d46f"
+ },
+ "/glossary/daki-wakare/": {
+  "date": "2026-11-26",
+  "hash": "3bbc7a31560be1f8"
+ },
+ "/glossary/de-ashi-barai/": {
+  "date": "2026-11-26",
+  "hash": "89532131444eae72"
+ },
+ "/glossary/do-jime/": {
+  "date": "2026-11-26",
+  "hash": "ae9e6a107cdcfdc1"
+ },
+ "/glossary/dojo/": {
+  "date": "2026-11-26",
+  "hash": "4217b7d1ccce1b75"
+ },
+ "/glossary/gari-kari/": {
+  "date": "2026-11-26",
+  "hash": "bbd06da5cdf9ee68"
+ },
+ "/glossary/gatame-katame/": {
+  "date": "2026-11-26",
+  "hash": "97cb0cc3892e9099"
+ },
+ "/glossary/goshi-koshi/": {
+  "date": "2026-11-26",
+  "hash": "15dad1d06f4c5711"
+ },
+ "/glossary/gyaku-juji-jime/": {
+  "date": "2026-11-26",
+  "hash": "15dd3f58b296bf16"
+ },
+ "/glossary/hadaka-jime/": {
+  "date": "2026-11-26",
+  "hash": "e238bfb5a092f848"
+ },
+ "/glossary/hajime/": {
+  "date": "2026-11-26",
+  "hash": "38dae423c4d757b7"
+ },
+ "/glossary/hane-goshi-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "23ea185572c9f0ef"
+ },
+ "/glossary/hane-goshi/": {
+  "date": "2026-11-26",
+  "hash": "e7b605d3b811c948"
+ },
+ "/glossary/hane-makikomi/": {
+  "date": "2026-11-26",
+  "hash": "530983289b0d14ad"
+ },
+ "/glossary/hansoku-make/": {
+  "date": "2026-11-26",
+  "hash": "e8ab62cd6264ff1c"
+ },
+ "/glossary/harai-goshi-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "b19672569c1ed672"
+ },
+ "/glossary/harai-goshi/": {
+  "date": "2026-11-26",
+  "hash": "a940e1995c8e4867"
+ },
+ "/glossary/harai-makikomi/": {
+  "date": "2026-11-26",
+  "hash": "7c5a368043a80173"
+ },
+ "/glossary/harai-tsurikomi-ashi/": {
+  "date": "2026-11-26",
+  "hash": "b56b99c2c9381ee3"
+ },
+ "/glossary/hidari-shizentai/": {
+  "date": "2026-11-26",
+  "hash": "a53bef4e071b282f"
+ },
+ "/glossary/hiki-wake/": {
+  "date": "2026-11-26",
+  "hash": "964ace6eed0caf0e"
+ },
+ "/glossary/hikikomi-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "3ea82f8098cd36f3"
+ },
+ "/glossary/hiza-gatame/": {
+  "date": "2026-11-26",
+  "hash": "0bc6a8bc670cc7e9"
+ },
+ "/glossary/hiza-guruma/": {
+  "date": "2026-11-26",
+  "hash": "8054495655ab1635"
+ },
+ "/glossary/ippon-seoi-nage/": {
+  "date": "2026-11-26",
+  "hash": "620774742d2b395c"
+ },
+ "/glossary/ippon/": {
+  "date": "2026-11-26",
+  "hash": "ce589aa170498877"
+ },
+ "/glossary/judo-code/": {
+  "date": "2026-11-26",
+  "hash": "c218ab59bec820ac"
+ },
+ "/glossary/judogi/": {
+  "date": "2026-11-26",
+  "hash": "6ba16a4ec868d1aa"
+ },
+ "/glossary/judoka/": {
+  "date": "2026-11-26",
+  "hash": "e748595f342b9f65"
+ },
+ "/glossary/juji-gatame/": {
+  "date": "2026-11-26",
+  "hash": "ca23c28256588e2f"
+ },
+ "/glossary/kaeshi-waza/": {
+  "date": "2026-11-26",
+  "hash": "5f8190ce637c28c5"
+ },
+ "/glossary/kami-shiho-gatame/": {
+  "date": "2026-11-26",
+  "hash": "8f13393e0f6df8d8"
+ },
+ "/glossary/kani-basami/": {
+  "date": "2026-11-26",
+  "hash": "db512f023a4ee6f8"
+ },
+ "/glossary/kansetsu-waza/": {
+  "date": "2026-11-26",
+  "hash": "b03fe49c8a597e52"
+ },
+ "/glossary/kata-gatame/": {
+  "date": "2026-11-26",
+  "hash": "365295602a62194f"
+ },
+ "/glossary/kata-guruma/": {
+  "date": "2026-11-26",
+  "hash": "2d6a23bbd5292483"
+ },
+ "/glossary/kata-ha-jime/": {
+  "date": "2026-11-26",
+  "hash": "92e65cbd92f25a20"
+ },
+ "/glossary/kata-juji-jime/": {
+  "date": "2026-11-26",
+  "hash": "11ba8329a900e9d3"
+ },
+ "/glossary/kata-te-jime/": {
+  "date": "2026-11-26",
+  "hash": "d63f95d7a90d4aa1"
+ },
+ "/glossary/kata/": {
+  "date": "2026-11-26",
+  "hash": "3c3d46b5b182f8e9"
+ },
+ "/glossary/katame-no-kata/": {
+  "date": "2026-11-26",
+  "hash": "5955ddb1e665ccef"
+ },
+ "/glossary/kawazu-gake/": {
+  "date": "2026-11-26",
+  "hash": "470b717c7adbe928"
+ },
+ "/glossary/kesa-gatame/": {
+  "date": "2026-11-26",
+  "hash": "affb2f4b6ce282e0"
+ },
+ "/glossary/kibisu-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "fdaaf6bc64585792"
+ },
+ "/glossary/ko-soto-gake/": {
+  "date": "2026-11-26",
+  "hash": "2bb5be9576bfea91"
+ },
+ "/glossary/ko-soto-gari/": {
+  "date": "2026-11-26",
+  "hash": "c201d5817dfde331"
+ },
+ "/glossary/ko-uchi-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "b5ee7adc8fb8d38f"
+ },
+ "/glossary/ko-uchi-gake-maki-komi/": {
+  "date": "2026-11-26",
+  "hash": "b29db77e6ccfaf64"
+ },
+ "/glossary/ko-uchi-gari/": {
+  "date": "2026-11-26",
+  "hash": "befb79b761c08639"
+ },
+ "/glossary/ko/": {
+  "date": "2026-11-26",
+  "hash": "d8d594e426789b12"
+ },
+ "/glossary/kodokan-100/": {
+  "date": "2026-11-26",
+  "hash": "b89ea1645e0d0ffb"
+ },
+ "/glossary/koshi-guruma/": {
+  "date": "2026-11-26",
+  "hash": "40582450630b3c3f"
+ },
+ "/glossary/koshi-jime/": {
+  "date": "2026-11-26",
+  "hash": "91feebebc50323f9"
+ },
+ "/glossary/kuchiki-taoshi/": {
+  "date": "2026-11-26",
+  "hash": "a599fa9f2fbdba2e"
+ },
+ "/glossary/kumi-kata/": {
+  "date": "2026-11-26",
+  "hash": "bcd50dc281b5a238"
+ },
+ "/glossary/kuzure-kami-shiho-gatame/": {
+  "date": "2026-11-26",
+  "hash": "c50d665cee5d1696"
+ },
+ "/glossary/kuzure-kesa-gatame/": {
+  "date": "2026-11-26",
+  "hash": "5b3ad82c0e048a8b"
+ },
+ "/glossary/mae-mawari-ukemi/": {
+  "date": "2026-11-26",
+  "hash": "36866e01669c8dfb"
+ },
+ "/glossary/mae-ukemi/": {
+  "date": "2026-11-26",
+  "hash": "e55ea8fa97a2cd71"
+ },
+ "/glossary/matte/": {
+  "date": "2026-11-26",
+  "hash": "6c92fe179cac17a5"
+ },
+ "/glossary/migi-shizentai/": {
+  "date": "2026-11-26",
+  "hash": "66ad48cbd6f3a302"
+ },
+ "/glossary/morote-eri-seoi-nage/": {
+  "date": "2026-11-26",
+  "hash": "7655f98016aea988"
+ },
+ "/glossary/morote-gari/": {
+  "date": "2026-11-26",
+  "hash": "cba4d70295386520"
+ },
+ "/glossary/morote-seoi-nage/": {
+  "date": "2026-11-26",
+  "hash": "d3895a1ea53914cc"
+ },
+ "/glossary/mune-gatame/": {
+  "date": "2026-11-26",
+  "hash": "7e141f5e5b445272"
+ },
+ "/glossary/nage-komi/": {
+  "date": "2026-11-26",
+  "hash": "4205e4559a11e0cb"
+ },
+ "/glossary/nage-no-kata/": {
+  "date": "2026-11-26",
+  "hash": "bdae030fa5ec441a"
+ },
+ "/glossary/nage/": {
+  "date": "2026-11-26",
+  "hash": "1eb6b101003e66d5"
+ },
+ "/glossary/nami-juji-jime/": {
+  "date": "2026-11-26",
+  "hash": "1f3a8e99362e7538"
+ },
+ "/glossary/ne-waza/": {
+  "date": "2026-11-26",
+  "hash": "8566ebb38c963f09"
+ },
+ "/glossary/o-goshi/": {
+  "date": "2026-11-26",
+  "hash": "ecfd43ab423cda6b"
+ },
+ "/glossary/o-guruma/": {
+  "date": "2026-11-26",
+  "hash": "8314afeb268d501c"
+ },
+ "/glossary/o-soto-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "fad4e97b8f69c431"
+ },
+ "/glossary/o-soto-gari/": {
+  "date": "2026-11-26",
+  "hash": "c3a2a3151483fc32"
+ },
+ "/glossary/o-soto-guruma/": {
+  "date": "2026-11-26",
+  "hash": "02ee6772693eebcc"
+ },
+ "/glossary/o-soto-makikomi/": {
+  "date": "2026-11-26",
+  "hash": "9a7ca68812cdda4a"
+ },
+ "/glossary/o-uchi-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "6b94b7c286e5092f"
+ },
+ "/glossary/o-uchi-gari/": {
+  "date": "2026-11-26",
+  "hash": "35a4188cc7eb863c"
+ },
+ "/glossary/o/": {
+  "date": "2026-11-26",
+  "hash": "69c39bb2d7584773"
+ },
+ "/glossary/obi-otoshi/": {
+  "date": "2026-11-26",
+  "hash": "1a4033d0de1a699b"
+ },
+ "/glossary/obi-tori-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "54927390fb440294"
+ },
+ "/glossary/obi/": {
+  "date": "2026-11-26",
+  "hash": "c6931ed48568d508"
+ },
+ "/glossary/okuri-ashi-barai/": {
+  "date": "2026-11-26",
+  "hash": "d83c311a302bc896"
+ },
+ "/glossary/okuri-eri-jime/": {
+  "date": "2026-11-26",
+  "hash": "cf2f00d32664099b"
+ },
+ "/glossary/on-the-mat/": {
+  "date": "2026-11-26",
+  "hash": "7d490d185d8b10f5"
+ },
+ "/glossary/osaekomi-waza/": {
+  "date": "2026-11-26",
+  "hash": "b2743e8150e60e7c"
+ },
+ "/glossary/osaekomi/": {
+  "date": "2026-11-26",
+  "hash": "e852d1db8108a3ac"
+ },
+ "/glossary/osoto-otoshi/": {
+  "date": "2026-11-26",
+  "hash": "3c64d7a52dc573d7"
+ },
+ "/glossary/otoshi/": {
+  "date": "2026-11-26",
+  "hash": "6cca8da639946dc5"
+ },
+ "/glossary/randori/": {
+  "date": "2026-11-26",
+  "hash": "c1ee2e553af5171f"
+ },
+ "/glossary/referee-signals/": {
+  "date": "2026-11-26",
+  "hash": "b931e0115c29a04c"
+ },
+ "/glossary/rei/": {
+  "date": "2026-11-26",
+  "hash": "e730de4567fb1294"
+ },
+ "/glossary/renraku-waza/": {
+  "date": "2026-11-26",
+  "hash": "8dcc9c8b9e818a16"
+ },
+ "/glossary/renzoku-waza/": {
+  "date": "2026-11-26",
+  "hash": "2059865f98b52efd"
+ },
+ "/glossary/ryote-jime/": {
+  "date": "2026-11-26",
+  "hash": "1237213fdf57f1e2"
+ },
+ "/glossary/san-gaku-gatame/": {
+  "date": "2026-11-26",
+  "hash": "dd3349a0654e6b44"
+ },
+ "/glossary/san-gaku-jime/": {
+  "date": "2026-11-26",
+  "hash": "2380ea6212fafc25"
+ },
+ "/glossary/san-gaku-osae-gatame/": {
+  "date": "2026-11-26",
+  "hash": "69ea7c63042f506c"
+ },
+ "/glossary/sasae-tsuri-komi-ashi/": {
+  "date": "2026-11-26",
+  "hash": "86651f0304230d24"
+ },
+ "/glossary/seoi-otoshi/": {
+  "date": "2026-11-26",
+  "hash": "d18e5726af3e479e"
+ },
+ "/glossary/seoi/": {
+  "date": "2026-11-26",
+  "hash": "539dab373ac08a8e"
+ },
+ "/glossary/shido/": {
+  "date": "2026-11-26",
+  "hash": "cb51fa728e830b3e"
+ },
+ "/glossary/shime-waza/": {
+  "date": "2026-11-26",
+  "hash": "26a0ace7eda03dfe"
+ },
+ "/glossary/sode-guruma-jime/": {
+  "date": "2026-11-26",
+  "hash": "a3e39fc52774fa08"
+ },
+ "/glossary/sode-tsuri-komi-goshi/": {
+  "date": "2026-11-26",
+  "hash": "1c2c911a6cef25bc"
+ },
+ "/glossary/soto-maki-komi/": {
+  "date": "2026-11-26",
+  "hash": "d43b0929e35611c2"
+ },
+ "/glossary/soto/": {
+  "date": "2026-11-26",
+  "hash": "f0b354eaee869694"
+ },
+ "/glossary/sukui-nage/": {
+  "date": "2026-11-26",
+  "hash": "4370efc035fa4387"
+ },
+ "/glossary/sumi-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "257921f47b82b49b"
+ },
+ "/glossary/sumi-otoshi/": {
+  "date": "2026-11-26",
+  "hash": "1675d2617560b1fa"
+ },
+ "/glossary/tachi-rei/": {
+  "date": "2026-11-26",
+  "hash": "1ee7a827752b4d66"
+ },
+ "/glossary/tachi-waza/": {
+  "date": "2026-11-26",
+  "hash": "e69ca040805d2dc2"
+ },
+ "/glossary/tai-otoshi/": {
+  "date": "2026-11-26",
+  "hash": "016e626a4ba7cf90"
+ },
+ "/glossary/tani-otoshi/": {
+  "date": "2026-11-26",
+  "hash": "1a49015b5887b4e2"
+ },
+ "/glossary/tatami/": {
+  "date": "2026-11-26",
+  "hash": "108f195afd48c114"
+ },
+ "/glossary/tate-shiho-gatame/": {
+  "date": "2026-11-26",
+  "hash": "ad61ea28a255c9c7"
+ },
+ "/glossary/tawara-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "82798769306f0a8a"
+ },
+ "/glossary/toketa/": {
+  "date": "2026-11-26",
+  "hash": "537b40e6344252f8"
+ },
+ "/glossary/tomoe-nage/": {
+  "date": "2026-11-26",
+  "hash": "763b232e25e77e53"
+ },
+ "/glossary/tori/": {
+  "date": "2026-11-26",
+  "hash": "fa03167a363853c6"
+ },
+ "/glossary/tsubame-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "fc05a05a67954147"
+ },
+ "/glossary/tsukkomi-jime/": {
+  "date": "2026-11-26",
+  "hash": "d56dfd147ca631ec"
+ },
+ "/glossary/tsuri-goshi/": {
+  "date": "2026-11-26",
+  "hash": "d04ae4f06c03b217"
+ },
+ "/glossary/tsuri-komi-goshi/": {
+  "date": "2026-11-26",
+  "hash": "1341797f2ff52dac"
+ },
+ "/glossary/uchi-makikomi/": {
+  "date": "2026-11-26",
+  "hash": "43eeddb907be5e27"
+ },
+ "/glossary/uchi-mata-gaeshi/": {
+  "date": "2026-11-26",
+  "hash": "005b0501d4b0197c"
+ },
+ "/glossary/uchi-mata-makikomi/": {
+  "date": "2026-11-26",
+  "hash": "15f39a050aeaf27a"
+ },
+ "/glossary/uchi-mata-sukashi/": {
+  "date": "2026-11-26",
+  "hash": "bc864ce67cade93f"
+ },
+ "/glossary/uchi-mata/": {
+  "date": "2026-11-26",
+  "hash": "ca948190ba5dd580"
+ },
+ "/glossary/uchi/": {
+  "date": "2026-11-26",
+  "hash": "f28f7765a71bd839"
+ },
+ "/glossary/ude-garami/": {
+  "date": "2026-11-26",
+  "hash": "43cdfa639fdbb927"
+ },
+ "/glossary/ude-gatame/": {
+  "date": "2026-11-26",
+  "hash": "bbcfae96e642c8b5"
+ },
+ "/glossary/ude-hishigi-ashi-gatame/": {
+  "date": "2026-11-26",
+  "hash": "be7a75efe5f1979e"
+ },
+ "/glossary/ude-hishigi-hara-gatame/": {
+  "date": "2026-11-26",
+  "hash": "603b031edd5c64ea"
+ },
+ "/glossary/ude-hishigi-te-gatame/": {
+  "date": "2026-11-26",
+  "hash": "536481748b183169"
+ },
+ "/glossary/uke/": {
+  "date": "2026-11-26",
+  "hash": "bc60930e95db7ace"
+ },
+ "/glossary/ukemi/": {
+  "date": "2026-11-26",
+  "hash": "53da357d67f4d34e"
+ },
+ "/glossary/uki-gatame/": {
+  "date": "2026-11-26",
+  "hash": "3bf04c296a74c44d"
+ },
+ "/glossary/uki-goshi/": {
+  "date": "2026-11-26",
+  "hash": "1cbfeb820822a0ab"
+ },
+ "/glossary/uki-otoshi/": {
+  "date": "2026-11-26",
+  "hash": "eacb3ee3ecf1828f"
+ },
+ "/glossary/uki-waza/": {
+  "date": "2026-11-26",
+  "hash": "3024e999cf41c33a"
+ },
+ "/glossary/uki/": {
+  "date": "2026-11-26",
+  "hash": "7bcf7d747aac07ae"
+ },
+ "/glossary/ura-gatame/": {
+  "date": "2026-11-26",
+  "hash": "752f1d95024ef4bc"
+ },
+ "/glossary/ura-nage/": {
+  "date": "2026-11-26",
+  "hash": "cf5c802ca25d381b"
+ },
+ "/glossary/ushiro-goshi/": {
+  "date": "2026-11-26",
+  "hash": "59bb32cc132e07c1"
+ },
+ "/glossary/ushiro-kesa-gatame/": {
+  "date": "2026-11-26",
+  "hash": "d11da9a8c6c1fb92"
+ },
+ "/glossary/ushiro-ukemi/": {
+  "date": "2026-11-26",
+  "hash": "85a327c4efc696ec"
+ },
+ "/glossary/utsuri-goshi/": {
+  "date": "2026-11-26",
+  "hash": "62a09a9181ac78e8"
+ },
+ "/glossary/waki-gatame/": {
+  "date": "2026-11-26",
+  "hash": "847b1b4e5701ddb5"
+ },
+ "/glossary/waza-ari-awasete-ippon/": {
+  "date": "2026-11-26",
+  "hash": "3629be5c5e238ffc"
+ },
+ "/glossary/waza-ari/": {
+  "date": "2026-11-26",
+  "hash": "898a54450a9f4e88"
+ },
+ "/glossary/yama-arashi/": {
+  "date": "2026-11-26",
+  "hash": "0b601cde2dd5032c"
+ },
+ "/glossary/yoko-gake/": {
+  "date": "2026-11-26",
+  "hash": "bfbf9f7fa100fa00"
+ },
+ "/glossary/yoko-guruma/": {
+  "date": "2026-11-26",
+  "hash": "a6928062f72dbdfd"
+ },
+ "/glossary/yoko-otoshi/": {
+  "date": "2026-11-26",
+  "hash": "b8d4506238a43424"
+ },
+ "/glossary/yoko-shiho-gatame/": {
+  "date": "2026-11-26",
+  "hash": "6ffc59a010fb9d16"
+ },
+ "/glossary/yoko-tomoe-nage/": {
+  "date": "2026-11-26",
+  "hash": "f53137a15501bffd"
+ },
+ "/glossary/yoko-ukemi/": {
+  "date": "2026-11-26",
+  "hash": "15bb57a302ca1120"
+ },
+ "/glossary/yoko-wakare/": {
+  "date": "2026-11-26",
+  "hash": "d847ecfb19f6d467"
+ },
+ "/glossary/za-rei/": {
+  "date": "2026-11-26",
+  "hash": "74bd9b591305c3da"
+ },
+ "/glossary/zori/": {
+  "date": "2026-11-26",
+  "hash": "9d95b77d6272d61c"
+ },
+ "/privacy/": {
+  "date": "2026-11-26",
+  "hash": "74a7b3a22344c4e8"
+ },
+ "/support/": {
+  "date": "2026-11-26",
+  "hash": "d87d2538b686804d"
+ },
+ "/terms/": {
+  "date": "2026-11-26",
+  "hash": "5c90bee1919adcf4"
+ }
+}
