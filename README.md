@@ -9,7 +9,7 @@ Tatami 2.0's ink style: warm paper (#F4EFE6) with a faint grain, ink (#1D1B18), 
 - `assets/logo-light.png` / `logo-dark.png`: the app icon (black 畳 on white by day, white on black at night), also the favicons. `apple-touch-icon.png` and `icon.png` are the light icon.
 - `assets/paper.png`: the app's paper grain, drawn at 80 px like the app's.
 - `assets/og.jpg` and `assets/og-glossary.jpg`: the 1200 × 630 share images. Their sources are `tools/og/*.html`; re-render with `tools/og/render.sh` (uses the Mac's WebKit).
-- `assets/screens/`: app screenshots (600 × 1304). Still the 1.x ones until the 2.0 set is ready.
+- `assets/screens/`: 2.0 app screenshots (600 × 1304 JPEG, from AppStoreScreenshots/2.0/captures), with `-dark` versions for dark mode where the app has them.
 
 ## Hand-written and generated pages
 
