@@ -308,6 +308,8 @@ table.plans { width: 100%; border-collapse: collapse; font-size: 16px; }
 .cta .store-row { justify-content: center; }
 .cta .btn.outline { border: 1px solid color-mix(in srgb, var(--on-ink) 30%, transparent); color: var(--on-ink); min-height: 54px; border-radius: 12px; }
 .cta .btn.outline:hover { border-color: var(--on-ink); color: var(--on-ink); }
+/* Instagram, TikTok and YouTube stay together on one line, under the App Store badge when there's no room beside it. */
+.cta .social-row { display: flex; gap: 12px; justify-content: center; }
 
 /* Footer */
 
@@ -490,6 +492,8 @@ ol.plain-rows li::before { content: counter(step); font-family: var(--mincho); f
   .facts div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .doc h2 { font-size: 24px; }
   .cta { border-radius: 22px; margin-left: -4px; margin-right: -4px; }
+  .cta .social-row .btn { width: 54px; padding: 0; }   /* icons only, so all three fit */
+  .cta .social-row .social-name { display: none; }
   .rows.cols { columns: 1; }
 }
 

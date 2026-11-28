@@ -81,6 +81,9 @@ ICON_INSTAGRAM = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 ICON_TIKTOK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
                'stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/>'
                '<path d="M14.5 3.5c.4 2.5 2.3 4.4 5 4.6"/></svg>')
+ICON_YOUTUBE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" '
+                'aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/>'
+                '<path d="M10.2 9.4v5.2l4.4-2.6z" fill="currentColor" stroke="none"/></svg>')
 ICON_PLAY = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" '
              'aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>')
 
@@ -151,6 +154,7 @@ def header(path):
         f'    <a class="link wide" href="/support/"{current("/support/")}>Support</a>',
         f'    <a class="icon-btn" href="https://www.instagram.com/trytatami/" rel="me noopener" aria-label="Tatami on Instagram">{ICON_INSTAGRAM}</a>',
         f'    <a class="icon-btn" href="https://www.tiktok.com/@try_tatami" rel="me noopener" aria-label="Tatami on TikTok">{ICON_TIKTOK}</a>',
+        f'    <a class="icon-btn" href="https://www.youtube.com/@trytatami" rel="me noopener" aria-label="Tatami on YouTube">{ICON_YOUTUBE}</a>',
         f'    <a class="btn ink" href="{e(app_store_url("header"))}" data-ct="header">Get the app</a>',
         '  </nav>',
         '</header>',
@@ -168,6 +172,7 @@ def footer():
         '    <a href="/terms/">Terms of Use</a>',
         f'    <a class="social" href="https://www.instagram.com/trytatami/" rel="me noopener">{ICON_INSTAGRAM}Instagram</a>',
         f'    <a class="social" href="https://www.tiktok.com/@try_tatami" rel="me noopener">{ICON_TIKTOK}TikTok</a>',
+        f'    <a class="social" href="https://www.youtube.com/@trytatami" rel="me noopener">{ICON_YOUTUBE}YouTube</a>',
         '  </nav>',
         '</footer>',
     ])
@@ -1226,7 +1231,7 @@ def app_facts_block():
         "offers": {"@type": "Offer", "price": str(f["price"]), "priceCurrency": f["currency"]},
         "author": {"@type": "Person", "name": "Ahmed Al-Adnani"},
         "sameAs": ["https://apps.apple.com/app/id" + APP_ID, "https://www.instagram.com/trytatami/",
-                   "https://www.tiktok.com/@try_tatami"],
+                   "https://www.tiktok.com/@try_tatami", "https://www.youtube.com/@trytatami"],
     }
     # No aggregateRating: Google only allows ratings collected on the site itself and
     # shown on the page, and the App Store's (in app-facts.json) are neither.
