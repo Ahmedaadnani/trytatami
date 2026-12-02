@@ -1223,7 +1223,7 @@ def app_facts_block():
         "@type": "MobileApplication", "@id": SITE + "/#app",
         "name": f["trackName"], "alternateName": "Tatami",
         "description": ("Learn the judo syllabus belt by belt: terms, throws, holds and transitions, with quizzes, "
-                        "belt tests, daily streaks and a map of 10,000+ judo clubs."),
+                        "belt tests, daily streaks and a map of 21,000+ judo clubs."),
         "operatingSystem": f"iOS {f['minimumOsVersion']} or later",
         "applicationCategory": "EducationalApplication",
         "url": SITE + "/", "installUrl": f"https://apps.apple.com/app/id{APP_ID}",
