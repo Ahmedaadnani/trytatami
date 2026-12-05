@@ -38,7 +38,7 @@ LASTMOD = ROOT / "tools" / "glossary" / "lastmod.json"
 FACTS = ROOT / "tools" / "app-facts.json"
 SITE = "https://trytatami.com"
 APP_ID = "6802830885"
-HAND_PAGES = ["index.html", "support/index.html", "privacy/index.html", "terms/index.html", "404.html"]
+HAND_PAGES = ["index.html", "support/index.html", "privacy/index.html", "delete-account/index.html", "terms/index.html", "404.html"]
 
 # App Store Connect > Apps > Tatami > App Analytics > Campaigns > Generate a link:
 # the number after "pt=". Until it's set, links use Apple's plain badge link.
@@ -1396,7 +1396,7 @@ def main():
                                                 for p in sorted(pages.values(), key=lambda p: p.slug)]
     listed = [("/", "index.html"), ("/glossary/", "glossary/index.html")]
     listed += [(p.path, f"glossary/{p.slug}/index.html") for p in sorted(pages.values(), key=lambda p: p.slug)]
-    listed += [("/support/", "support/index.html"), ("/privacy/", "privacy/index.html"), ("/terms/", "terms/index.html")]
+    listed += [("/support/", "support/index.html"), ("/privacy/", "privacy/index.html"), ("/delete-account/", "delete-account/index.html"), ("/terms/", "terms/index.html")]
     write_sitemap(listed)
 
     all_files = HAND_PAGES + glossary_files

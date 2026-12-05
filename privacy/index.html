@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | Tatami</title>
-<meta name="description" content="How the Tatami judo app handles your information: what stays on your iPhone and in iCloud, the analytics you can turn off, purchases and your rights.">
+<meta name="description" content="How the Tatami judo app for iPhone and Android handles your information: what stays on your phone, the analytics you can turn off, purchases and your rights.">
 <link rel="canonical" href="https://trytatami.com/privacy/">
 <meta name="apple-itunes-app" content="app-id=6802830885">
 <!-- build:common-head -->
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Tatami">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Privacy Policy">
-<meta property="og:description" content="How the Tatami judo app handles your information: what stays on your iPhone and in iCloud, the analytics you can turn off, purchases and your rights.">
+<meta property="og:description" content="How the Tatami judo app for iPhone and Android handles your information: what stays on your phone, the analytics you can turn off, purchases and your rights.">
 <meta property="og:url" content="https://trytatami.com/privacy/">
 <meta property="og:image" content="https://trytatami.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -50,42 +50,48 @@
 <article class="doc">
 <p class="kicker">Legal</p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 2 December 2026</p>
+  <p class="updated">Last updated 5 December 2026</p>
 
   <div class="callout">
-    <strong>In short:</strong> Tatami has no servers of its own. Your progress and preferences stay on your iPhone
-    and in your own iCloud. Purchases are handled by Apple and RevenueCat. We collect a few usage events and crash
-    reports to improve the app, linked to your email address if you shared it when signing in, and you can turn this
-    off. There are no ads and no tracking, and we
+    <strong>In short:</strong> Tatami has no servers of its own. Your progress and preferences stay on your phone:
+    on iPhone in your own iCloud, and on Android in your Google account's backup. Purchases are handled by Apple or
+    Google Play, and RevenueCat. We collect a few usage events and crash reports to improve the app, linked to your
+    email address (on iPhone, only if you shared it when signing in), and you can turn this off. There are no ads and no tracking, and we
     never sell your information.
   </div>
 
-  <p>This policy explains how the Tatami app ("Tatami", "we", "us") handles your information. Tatami is made by
+  <p>This policy explains how the Tatami app for iPhone and Android ("Tatami", "we", "us") handles your information. Tatami is made by
     Ahmed Al-Adnani in the United Kingdom, who is the data controller. If you have any questions, email
     <a href="mailto:support@trytatami.com">support@trytatami.com</a>.</p>
 
   <h2>Information Tatami uses</h2>
 
-  <h3>Your account (Sign in with Apple)</h3>
-  <p>Tatami uses Sign in with Apple. Apple gives the app a unique identifier for your account and, the first time you
+  <h3>Your account (Sign in with Apple or Google)</h3>
+  <p>On iPhone, Tatami uses Sign in with Apple. Apple gives the app a unique identifier for your account and, the first time you
     sign in and only if you choose to share them, your name and email address (which may be a private relay address).
     You can also add a profile photo and change your name in the app.</p>
   <p>This is stored on your device and in your private iCloud storage, so it's there when you sign in on your other
     devices. Your name and photo are never sent to us. If you shared your real email address (rather than a private
     relay address), it's linked to your usage analytics, described below.</p>
+  <p>On Android, Tatami uses Sign in with Google. Google gives the app a unique identifier for your Google account,
+    your name and your email address. You can also add a profile photo and change your name in the app. This is
+    stored on your phone and in Android's backup of the app to your Google account (if backup is on). Your name and
+    photo are never sent to us. Your email address is linked to your usage analytics, described below.</p>
 
   <h3>Your learning</h3>
   <p>Your lesson progress, belt tests passed, saved techniques, daily log-ins and streak, quiz results, chosen belt and syllabus,
     the club you train at (if you pick one), your 1st Dan grading plan and the contest results you log, settings and
-    your answer to "How did you hear about Tatami?" are stored on your device and synced through your iCloud.
+    your answer to "How did you hear about Tatami?" are stored on your device, and synced through your iCloud on
+    iPhone or kept in Android's backup to your Google account on Android (if backup is on).
     Daily limits and the Judo Tips cooldown for the free tier are counted on your device only.</p>
 
   <h3>Purchases</h3>
-  <p>Subscriptions and the lifetime purchase are paid for through Apple. We never see your payment details.</p>
+  <p>Subscriptions and the lifetime purchase are paid for through Apple on iPhone and Google Play on Android. We
+    never see your payment details.</p>
   <p>We use <a href="https://www.revenuecat.com/privacy/">RevenueCat</a> to manage purchases and to know whether you
-    have Tatami Unlimited. RevenueCat receives your Sign in with Apple identifier (or a random identifier if you're
-    signed out), your purchase and subscription history, and basic technical information such as your device model,
-    iOS and app version, country and IP address. RevenueCat processes this on our behalf to provide the service.</p>
+    have Tatami Unlimited. RevenueCat receives your Sign in with Apple or Google identifier (or a random identifier if
+    you're signed out), your purchase and subscription history, and basic technical information such as your device
+    model, operating system and app version, country and IP address. RevenueCat processes this on our behalf to provide the service.</p>
   <p>RevenueCat also sends PostHog (described below) a record of each purchase and subscription change, such as a
     free trial starting, a renewal, a cancellation or an expiry, with the product, price and dates. It's linked to the
     same identifier as your usage analytics, so we can see how Tatami Unlimited is doing. Because this is part of
@@ -103,26 +109,30 @@
     name and association, which are also kept with your analytics so we can see which clubs use Tatami), when you
     skip picking a club because yours isn't listed yet (with what you searched for, so we can add it), when a
     purchase, restore or offer code doesn't go through (what happened, such as a payment that failed or is waiting
-    for approval, the plan and its price, and the error the App Store gave, so we can help if you get in touch) and when you
-    reach one of the free plan's limits (which one, such as the daily quizzes or the Judo Tips cooldown). If the app crashes or hits an error, a crash report is sent with
+    for approval, the plan and its price, and the error the App Store or Google Play gave, so we can help if you get in touch), when
+    signing in with Google on Android doesn't finish (whether Google's sign-in was closed or stopped with an error, the error Google
+    gave and how long it took) and when you reach one of the free plan's limits (which one, such as the daily quizzes or the Judo Tips cooldown). If the app crashes or hits an error, a crash report is sent with
     technical details of what went wrong.</p>
-  <p>These come with a random identifier for your device, or your Sign in with Apple identifier if you're signed in,
+  <p>These come with a random identifier for your device, or your Sign in with Apple or Google identifier if you're signed in,
     whether you have Tatami Unlimited (and if so, which plan, and whether you're on a free trial or an offer),
-    and basic technical information such as your device model, iOS and app version, and your approximate location
-    (such as country and city), worked out from your IP address. If you're signed in
-    and shared your real email address with Tatami (not a private relay address), your email address is linked to
-    them too, so we can see who is using the app. They never include your name or photo. PostHog processes this on our behalf on servers in the European Union
+    and basic technical information such as your device model, operating system and app version, and your approximate location
+    (such as country and city), worked out from your IP address. If you're signed in, your email address is linked
+    to them too, so we can see who is using the app: on iPhone only if you shared your real email address (not a
+    private relay address), and on Android the email address of the Google account you signed in with. They never include your name or photo. PostHog processes this on our behalf on servers in the European Union
     (Frankfurt, Germany).</p>
   <p>You can turn this off at any time in the app: <strong>Settings → Share usage data</strong>.</p>
 
   <h3>Finding clubs near you</h3>
-  <p>Find a Dojo and Claim your dojo can use your iPhone's location, if you allow it, to show the judo clubs nearest
+  <p>Find a Dojo and Claim your dojo can use your phone's location, if you allow it, to show the judo clubs nearest
     to you. Your location is only used on your device: it isn't saved, and it's never sent to us, PostHog or
-    RevenueCat. The map comes from Apple Maps.</p>
+    RevenueCat. The map comes from Apple Maps on iPhone and Google Maps on Android. On Android, when you search for a
+    town or postcode, the phone's built-in geocoder, provided by Google, looks it up, under Google's own privacy
+    policy.</p>
 
   <h3>Reminders and the widget</h3>
-  <p>Daily reminders, and sale reminders if you ask for them, are local notifications scheduled on your iPhone; no
-    notification server is involved. The Move of the Day widget only learns, on your device, whether you have
+  <p>Daily reminders, and sale reminders if you ask for them, are local notifications scheduled on your phone; no
+    notification server is involved. So is the free plan's cooldown countdown (a Live Activity on iPhone, a
+    notification on Android). The Move of the Day widget only learns, on your device, whether you have
     Tatami Unlimited.</p>
 
   <h3>What Tatami doesn't do</h3>
@@ -141,18 +151,24 @@
     time, as described below.</p>
 
   <h2>How long it's kept</h2>
-  <p>Information on your device and in your iCloud stays until you delete it. RevenueCat keeps purchase records for as
+  <p>Information on your device, in your iCloud or in Android's backup stays until you delete it. RevenueCat keeps purchase records for as
     long as needed to provide the service and to meet legal and accounting obligations. Usage events and crash reports
     held by PostHog are kept only as long as they're useful for improving the app, and then deleted.</p>
 
   <h2>Your choices and rights</h2>
   <ul>
     <li><strong>Delete your account:</strong> in the app, go to Settings → Delete Account. This erases your progress,
-      favourites, preferences and profile from your device and your iCloud.</li>
+      favourites, preferences and profile from your device and your iCloud (on Android, from your phone; Android's
+      backup is replaced the next time your phone backs up). To have the usage data and purchase records our
+      providers hold deleted too, see <a href="/delete-account/">Delete your account</a>.</li>
     <li><strong>Stop using Sign in with Apple:</strong> iPhone Settings → your name → Sign in with Apple → Tatami.</li>
-    <li><strong>Turn off reminders</strong> in the app's Settings, or in iPhone Settings → Notifications.</li>
+    <li><strong>Stop using Sign in with Google:</strong> your Google Account → Security → Your connections to
+      third-party apps &amp; services → Tatami.</li>
+    <li><strong>Turn off reminders</strong> in the app's Settings, or in iPhone Settings → Notifications (Android:
+      Settings → Apps → Tatami → Notifications).</li>
     <li><strong>Remove your club:</strong> in the app, go to Profile → Your Dojo → Remove Dojo.</li>
-    <li><strong>Turn off location</strong> in iPhone Settings → Privacy &amp; Security → Location Services → Tatami.</li>
+    <li><strong>Turn off location</strong> in iPhone Settings → Privacy &amp; Security → Location Services → Tatami
+      (Android: Settings → Apps → Tatami → Permissions → Location).</li>
     <li><strong>Stop usage analytics and crash reports:</strong> in the app, go to Settings → Share usage data.</li>
     <li>You have the right to access, correct, delete, restrict or object to the use of your personal information, and
       to data portability. To ask about purchase data held by RevenueCat or usage data held by PostHog, email us and
