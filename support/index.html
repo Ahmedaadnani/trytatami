@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/shippori-mincho-b1-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/shippori-mincho-b1-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=5d073608">
+<link rel="stylesheet" href="/assets/style.css?v=92313a85">
 <!-- /build:common-head -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tatami">
@@ -42,9 +42,10 @@
     <a class="icon-btn" href="https://www.instagram.com/trytatami/" rel="me noopener" aria-label="Tatami on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
     <a class="icon-btn" href="https://www.tiktok.com/@try_tatami" rel="me noopener" aria-label="Tatami on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14.5 3.5c.4 2.5 2.3 4.4 5 4.6"/></svg></a>
     <a class="icon-btn" href="https://www.youtube.com/@trytatami" rel="me noopener" aria-label="Tatami on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.4-2.6z" fill="currentColor" stroke="none"/></svg></a>
-    <a class="btn ink" href="https://apps.apple.com/gb/app/tatami-learn-judo-terminology/id6802830885?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6802830885" data-ct="header">Get the app</a>
+    <a class="btn ink" href="https://apps.apple.com/gb/app/tatami-learn-judo-terminology/id6802830885?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6802830885" data-ct="header" data-android-href="https://play.google.com/store/apps/details?id=com.trytatami.app&amp;referrer=utm_source%3Dtrytatami.com%26utm_medium%3Dwebsite%26utm_campaign%3Dheader">Get the app</a>
   </nav>
 </header>
+<script>if (/Android/i.test(navigator.userAgent)) for (const a of document.querySelectorAll("a[data-android-href]")) a.href = a.dataset.androidHref;</script>
 <!-- /build:header -->
 <main id="main" class="wrap">
 <article class="doc">
@@ -56,26 +57,30 @@
 
 <h2>Tatami Unlimited</h2>
 <details>
-  <summary>How do I restore my purchase on a new iPhone?</summary>
-  <p>Sign in with the same Apple ID, open Profile, tap Go Unlimited at the top and tap Restore, or go to Profile →
-    Settings → Restore Purchases. Purchases are also tied to your Sign in with Apple account, so they usually come
-    back as soon as you sign in.</p>
+  <summary>How do I restore my purchase on a new phone?</summary>
+  <p>Sign in with the same Apple ID on iPhone, or the same Google account on Android. Then open Profile, tap Go
+    Unlimited at the top and tap Restore, or go to Profile → Settings → Restore Purchases. On iPhone, purchases are
+    also tied to your Sign in with Apple account, so they usually come back as soon as you sign in. Purchases on
+    iPhone and Android are separate: each unlocks Unlimited in the version of Tatami you bought it in.</p>
 </details>
 <details>
   <summary>How do I cancel my subscription?</summary>
-  <p>In the app, open Profile, tap Unlimited at the top and then Manage subscription, or open iPhone Settings → your
-    name → Subscriptions → Tatami. You'll keep Unlimited until the end of the period you've paid for.</p>
+  <p>In the app, open Profile, tap Unlimited at the top and then Manage subscription. Or, on iPhone, open Settings →
+    your name → Subscriptions → Tatami, and on Android, the Google Play Store → your profile → Payments &amp;
+    subscriptions → Subscriptions → Tatami. You'll keep Unlimited until the end of the period you've paid for.</p>
 </details>
 <details>
   <summary>How does the free trial work?</summary>
   <p>Yearly starts with 3 days free if you haven't tried Tatami Unlimited before. During a sale, a discounted first
-    year takes the trial's place. You won't be charged if you cancel in iPhone Settings → your name → Subscriptions
-    at least 24 hours before the trial ends; otherwise the yearly price is charged when it does.</p>
+    year takes the trial's place. You won't be charged if you cancel before the trial ends: on iPhone, in Settings →
+    your name → Subscriptions at least 24 hours before it ends, and on Android, in the Google Play Store → Payments
+    &amp; subscriptions → Subscriptions. Otherwise the yearly price is charged when the trial ends.</p>
 </details>
 <details>
   <summary>Can I get a refund?</summary>
-  <p>Purchases are made through Apple, so refunds are handled by Apple. You can request one at
-    <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+  <p>Purchases are made through Apple or Google Play, so refunds are handled by them under their policies: for
+    iPhone purchases at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, and for Android
+    purchases through <a href="https://support.google.com/googleplay/answer/2479637">Google Play's refund help</a>.</p>
 </details>
 <details>
   <summary>What's included in the free version?</summary>
@@ -88,24 +93,29 @@
 <h2>Using Tatami</h2>
 <details>
   <summary>My progress isn't showing on my other device</summary>
-  <p>Tatami syncs through iCloud. Make sure you're signed in to the same Apple ID on both devices with iCloud turned
-    on, and that you've signed in to Tatami on each. Changes can take a minute to appear.</p>
+  <p>On iPhone and iPad, Tatami syncs through iCloud. Make sure you're signed in to the same Apple ID on both devices
+    with iCloud turned on, and that you've signed in to Tatami on each. Changes can take a minute to appear.</p>
+  <p>On Android, your progress is kept in your Google account's backup (if backup is on in your phone's settings),
+    so it comes back when you set up a new phone from that backup. It doesn't sync live between phones, or between
+    an iPhone and an Android phone.</p>
 </details>
 <details>
   <summary>How do I change my belt?</summary>
   <p>Open Profile and choose it under Your belt: that's the belt shown with your name. The Path is separate: it starts
     from the belt you picked when you first opened Tatami, and each belt test you pass opens the next belt. Light or
-    dark mode (or following your iPhone) and haptics are in Profile → Settings → Appearance.</p>
+    dark mode (or following your phone) and haptics are in Profile → Settings → Appearance.</p>
 </details>
 <details>
   <summary>How do I turn daily reminders on or off?</summary>
   <p>Profile → Settings → Notifications. Reminders come at midday and in the evening, and skip days you've already
-    opened Tatami. If they're blocked, allow notifications for Tatami in iPhone Settings → Notifications.</p>
+    opened Tatami. If they're blocked, allow notifications for Tatami in iPhone Settings → Notifications, or on
+    Android in Settings → Apps → Tatami → Notifications.</p>
 </details>
 <details>
   <summary>How do I add the Move of the Day widget?</summary>
-  <p>Touch and hold your Home Screen, tap Edit → Add Widget, search for Tatami and choose a size. The widget is part
-    of Tatami Unlimited.</p>
+  <p>On iPhone, touch and hold your Home Screen, tap Edit → Add Widget, search for Tatami and choose a size. On
+    Android, touch and hold your home screen, tap Widgets, find Tatami and drag Move of the Day onto the screen. The
+    widget is part of Tatami Unlimited.</p>
 </details>
 <details>
   <summary>What does a judo word mean?</summary>
@@ -116,9 +126,10 @@
 <h2>Your account</h2>
 <details>
   <summary>How do I delete my account?</summary>
-  <p>Profile → Settings → Delete Account. This erases your progress, favourites, preferences and profile from
-    your device and iCloud. If you have a subscription, cancel it separately in iPhone Settings so you're not charged
-    again.</p>
+  <p>Profile → Settings → Delete Account. This erases your progress, favourites, preferences and profile from your
+    device and iCloud (on Android, from your phone; Android's backup is replaced the next time your phone backs up).
+    If you have a subscription, cancel it separately in iPhone Settings or the Google Play Store so you're not
+    charged again. More on <a href="/delete-account/">deleting your account</a>.</p>
 </details>
 <details>
   <summary>What information does Tatami keep?</summary>

@@ -16,7 +16,8 @@ What it writes:
     the footer, the home page's app facts (JSON-LD) and its glossary teaser.
     Everything else in those pages is edited by hand, as before.
   * Every App Store link marked data-ct="campaign" gets its URL from
-    app_store_url(), so the campaign token goes in once, below.
+    app_store_url(), so the campaign token goes in once, below. Google Play
+    links, marked data-play="campaign", get theirs from play_store_url().
 
 Python 3.9 and the standard library only.
 """
@@ -53,6 +54,19 @@ def app_store_url(campaign):
             f"?itscg=30200&itsct=apps_box_badge&mttnsubad={APP_ID}")
 
 
+# The Android app (live on Google Play since 9 Dec 2026). Its minSdk is 26, Android 8.0.
+PLAY_ID = "com.trytatami.app"
+PLAY_URL = f"https://play.google.com/store/apps/details?id={PLAY_ID}"
+ANDROID_MIN = "8.0"
+
+
+def play_store_url(campaign):
+    """Google Play's listing, with the campaign in its install referrer, so Play Console's
+    acquisition reports can tell the site's links apart."""
+    referrer = f"utm_source=trytatami.com&utm_medium=website&utm_campaign={campaign}"
+    return f"{PLAY_URL}&referrer={urllib.parse.quote(referrer, safe='')}"
+
+
 BELTS = ["White Belt", "Red Belt", "Yellow Belt", "Orange Belt", "Green Belt",
          "Blue Belt", "Brown Belt", "Black Belt"]
 ORDINAL = {1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th"}
@@ -74,6 +88,9 @@ TECHNIQUE_KINDS = ("throws", "holds", "armlocks", "breakfalls")
 BADGE_BLACK = ("https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/"
                "black/en-us?releaseDate=1794182400")
 BADGE_WHITE = BADGE_BLACK.replace("/black/", "/white/")
+# Google's badge, the black one, on paper, on ink and at night alike. The PNG is 646 x 250, with
+# 41 px of clear space round the 564 x 168 badge; style.css crops that so it lines up with Apple's.
+PLAY_BADGE = "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
 
 ICON_INSTAGRAM = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
                   '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>'
@@ -155,9 +172,13 @@ def header(path):
         f'    <a class="icon-btn" href="https://www.instagram.com/trytatami/" rel="me noopener" aria-label="Tatami on Instagram">{ICON_INSTAGRAM}</a>',
         f'    <a class="icon-btn" href="https://www.tiktok.com/@try_tatami" rel="me noopener" aria-label="Tatami on TikTok">{ICON_TIKTOK}</a>',
         f'    <a class="icon-btn" href="https://www.youtube.com/@trytatami" rel="me noopener" aria-label="Tatami on YouTube">{ICON_YOUTUBE}</a>',
-        f'    <a class="btn ink" href="{e(app_store_url("header"))}" data-ct="header">Get the app</a>',
+        f'    <a class="btn ink" href="{e(app_store_url("header"))}" data-ct="header" '
+        f'data-android-href="{e(play_store_url("header"))}">Get the app</a>',
         '  </nav>',
         '</header>',
+        # On an Android phone, "Get the app" goes to Google Play instead.
+        '<script>if (/Android/i.test(navigator.userAgent)) for (const a of document.querySelectorAll("a[data-android-href]")) '
+        'a.href = a.dataset.androidHref;</script>',
     ])
 
 
@@ -185,6 +206,18 @@ def badge(campaign, on_ink=False, lazy=True):
     return (f'<a class="store" href="{e(app_store_url(campaign))}" data-ct="{campaign}">'
             f'<picture><source srcset="{night}" media="(prefers-color-scheme: dark)">'
             f'<img src="{day}" alt="Download on the App Store" width="162" height="54"{loading}></picture></a>')
+
+
+def play_badge(campaign, lazy=True):
+    """Google's badge, which goes beside Apple's."""
+    loading = ' loading="lazy"' if lazy else ""
+    return (f'<a class="store play" href="{e(play_store_url(campaign))}" data-play="{campaign}">'
+            f'<img src="{PLAY_BADGE}" alt="Get it on Google Play" width="646" height="250"{loading}></a>')
+
+
+def stores(campaign, on_ink=False, lazy=True):
+    """Both badges, the App Store's first."""
+    return badge(campaign, on_ink, lazy) + play_badge(campaign, lazy)
 
 
 # ─── The glossary's pages ───────────────────────────────────────────────────
@@ -1112,14 +1145,14 @@ def term_page(page, pages):
 
     # The aside: the app, and more from the same belt.
     more = more_like(page, pages)
-    main.append('<aside class="term-aside" aria-label="Tatami for iPhone and iPad">')
+    main.append('<aside class="term-aside" aria-label="Tatami for iPhone, iPad and Android">')
     main.append('<div class="card cta-card">'
                 '<picture><source srcset="/assets/logo-dark.png" media="(prefers-color-scheme: dark)">'
                 '<img class="logo" src="/assets/logo-light.png" alt="" width="52" height="52" loading="lazy"></picture>'
                 f'<h2>Learn {e(page.name)} in Tatami</h2>'
                 f'<p>{e(page.cta_line or "Tatami teaches the judo syllabus belt by belt, with quizzes and belt tests.")}</p>'
-                f'{badge("glossary-term")}'
-                '<p class="small">Free on the App Store, for iPhone and iPad.</p></div>')
+                f'<div class="store-row">{stores("glossary-term")}</div>'
+                '<p class="small">Free on the App Store and Google Play.</p></div>')
     if more and more[1]:
         title, items = more
         main.append(f'<div class="card aside-links"><h2 class="list-head"><span>{e(title)}</span></h2><ul class="rows">')
@@ -1202,8 +1235,8 @@ def index_page(pages, rows):
         main.append("</ul></section>")
     main.append('<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">Learn it all,<br>belt by belt.</h2>'
                 '<p>Tatami teaches every term here with lessons, quizzes and a belt test for each belt. '
-                'Free on the App Store.</p>'
-                f'<div class="store-row">{badge("glossary-index", on_ink=True)}</div></section>')
+                'Free on the App Store and Google Play.</p>'
+                f'<div class="store-row">{stores("glossary-index", on_ink=True)}</div></section>')
     main.append("</main>")
     return document(head, "/glossary/", "\n".join(main))
 
@@ -1224,13 +1257,13 @@ def app_facts_block():
         "name": f["trackName"], "alternateName": "Tatami",
         "description": ("Learn the judo syllabus belt by belt: terms, throws, holds and transitions, with quizzes, "
                         "belt tests, daily streaks and a map of 21,000+ judo clubs."),
-        "operatingSystem": f"iOS {f['minimumOsVersion']} or later",
+        "operatingSystem": f"iOS {f['minimumOsVersion']} or later, Android {ANDROID_MIN} or later",
         "applicationCategory": "EducationalApplication",
-        "url": SITE + "/", "installUrl": f"https://apps.apple.com/app/id{APP_ID}",
+        "url": SITE + "/", "installUrl": [f"https://apps.apple.com/app/id{APP_ID}", PLAY_URL],
         "image": SITE + "/assets/icon.png", "inLanguage": "en",
         "offers": {"@type": "Offer", "price": str(f["price"]), "priceCurrency": f["currency"]},
         "author": {"@type": "Person", "name": "Ahmed Al-Adnani"},
-        "sameAs": ["https://apps.apple.com/app/id" + APP_ID, "https://www.instagram.com/trytatami/",
+        "sameAs": ["https://apps.apple.com/app/id" + APP_ID, PLAY_URL, "https://www.instagram.com/trytatami/",
                    "https://www.tiktok.com/@try_tatami", "https://www.youtube.com/@trytatami"],
     }
     # No aggregateRating: Google only allows ratings collected on the site itself and
@@ -1261,7 +1294,7 @@ def sync_hand_pages(pages):
         if rel == "index.html":
             text = replace_block(text, "app-facts", app_facts_block(), url_path)
             text = replace_block(text, "glossary-teaser", teaser_block(pages), url_path)
-        text = set_store_links(text)
+        text = set_play_links(set_store_links(text))
         path.write_text(text)
 
 
@@ -1272,6 +1305,15 @@ def set_store_links(text):
         campaign = re.search(r'\sdata-ct="([a-z0-9-]+)"', tag).group(1)
         return re.sub(r'\shref="[^"]*"', f' href="{e(app_store_url(campaign))}"', tag, count=1)
     return re.sub(r'<a\b[^>]*\sdata-ct="[a-z0-9-]+"[^>]*>', fix, text)
+
+
+def set_play_links(text):
+    """Every link with data-play="campaign" gets play_store_url(campaign), like set_store_links."""
+    def fix(m):
+        tag = m.group(0)
+        campaign = re.search(r'\sdata-play="([a-z0-9-]+)"', tag).group(1)
+        return re.sub(r'\shref="[^"]*"', f' href="{e(play_store_url(campaign))}"', tag, count=1)
+    return re.sub(r'<a\b[^>]*\sdata-play="[a-z0-9-]+"[^>]*>', fix, text)
 
 
 # ─── Sitemap ────────────────────────────────────────────────────────────────

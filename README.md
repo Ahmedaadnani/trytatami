@@ -39,9 +39,11 @@ python3 tools/build.py
 
 A page's `<lastmod>` in the sitemap only moves when that page's content changes (dates kept in `tools/glossary/lastmod.json`).
 
-## App Store links
+## App Store and Google Play links
 
 Every App Store link carries `data-ct="…"`, a campaign name, and gets its URL from `app_store_url()` in `tools/build.py`. Set `APP_STORE_PROVIDER_TOKEN` there (App Store Connect → App Analytics → Campaigns) and rebuild to turn them into campaign links. The badge is Apple's official artwork from Apple's marketing tools.
+
+Every Google Play link carries `data-play="…"` and gets its URL from `play_store_url()`, with the campaign in the install referrer (`utm_source=trytatami.com`, `utm_campaign=<campaign>`) for Play Console's acquisition reports. The badge is Google's official one (`PLAY_BADGE`); `style.css` crops its built-in clear space so it lines up with Apple's. Wherever the App Store badge goes, Google Play's goes beside it. The header's "Get the app" goes to Google Play on Android phones (a one-line script in the shared header).
 
 ## Search
 

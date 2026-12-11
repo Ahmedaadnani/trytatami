@@ -148,8 +148,11 @@ h2 { line-height: 1.12; }
 .btn.paper:hover { color: var(--ink); border-color: var(--chip-border); }
 .btn svg { width: 19px; height: 19px; flex: none; }
 
-.store { display: inline-block; line-height: 0; border-radius: 10px; }
-.store img { height: 54px; width: auto; }
+.store { --h: 54px; display: inline-block; line-height: 0; border-radius: 10px; }
+.store img { height: var(--h); width: auto; }
+
+/* Google's badge image has 41 px of clear space round its 168 px tall badge: crop it so the two badges line up. */
+.store.play img { height: calc(var(--h) * 250 / 168); max-width: none; margin: calc(var(--h) * -41 / 168); }
 .store-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
 .store-note { font-size: 14px; color: var(--ink-2); }
 
@@ -308,7 +311,7 @@ table.plans { width: 100%; border-collapse: collapse; font-size: 16px; }
 .cta .store-row { justify-content: center; }
 .cta .btn.outline { border: 1px solid color-mix(in srgb, var(--on-ink) 30%, transparent); color: var(--on-ink); min-height: 54px; border-radius: 12px; }
 .cta .btn.outline:hover { border-color: var(--on-ink); color: var(--on-ink); }
-/* Instagram, TikTok and YouTube stay together on one line, under the App Store badge when there's no room beside it. */
+/* Instagram, TikTok and YouTube stay together on one line, under the store badges when there's no room beside them. */
 .cta .social-row { display: flex; gap: 12px; justify-content: center; }
 
 /* Footer */
@@ -443,8 +446,8 @@ ol.plain-rows li::before { content: counter(step); font-family: var(--mincho); f
 .cta-card .logo { display: block; width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 0 0 1px var(--hairline); }
 .cta-card h2 { font-size: 24px; line-height: 1.2; margin: 16px 0 0; }
 .cta-card p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-.cta-card .store { margin-top: 20px; }
-.cta-card .store img { height: 48px; }
+.cta-card .store-row { margin-top: 20px; gap: 10px; }
+.cta-card .store { --h: 40px; }
 .cta-card .small { font-size: 13px; color: var(--ink-2); margin-top: 12px; }
 .aside-links { margin-top: 20px; padding: 6px 24px 8px; }
 .aside-links .list-head { border: 0; padding: 16px 0 4px; }
@@ -491,7 +494,9 @@ ol.plain-rows li::before { content: counter(step); font-family: var(--mincho); f
   .plans thead th { font-size: 11px; letter-spacing: 0.08em; }
   .facts div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .doc h2 { font-size: 24px; }
-  .cta { border-radius: 22px; margin-left: -4px; margin-right: -4px; }
+  .store { --h: 42px; }   /* both badges side by side */
+  .store-row { gap: 12px; }
+  .cta { border-radius: 22px; margin-left: -4px; margin-right: -4px; padding-left: 20px; padding-right: 20px; }
   .cta .social-row .btn { width: 54px; padding: 0; }   /* icons only, so all three fit */
   .cta .social-row .social-name { display: none; }
   .rows.cols { columns: 1; }
