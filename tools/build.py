@@ -50,7 +50,7 @@ def app_store_url(campaign):
     if APP_STORE_PROVIDER_TOKEN:
         return (f"https://apps.apple.com/app/apple-store/id{APP_ID}"
                 f"?pt={APP_STORE_PROVIDER_TOKEN}&ct={campaign}&mt=8")
-    return (f"https://apps.apple.com/gb/app/tatami-learn-judo-terminology/id{APP_ID}"
+    return (f"https://apps.apple.com/gb/app/tatami-learn-judo/id{APP_ID}"
             f"?itscg=30200&itsct=apps_box_badge&mttnsubad={APP_ID}")
 
 
@@ -1388,6 +1388,8 @@ def refresh_app_facts():
     for key in ("trackName", "price", "currency", "averageUserRating", "userRatingCount", "minimumOsVersion",
                 "version", "genres"):
         facts[key] = result.get(key)
+    if isinstance(facts["price"], float) and facts["price"].is_integer():
+        facts["price"] = int(facts["price"])  # the lookup sometimes says 0.0; keep the page's "0"
     facts["checked"] = datetime.date.today().isoformat()
     FACTS.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n")
     print(f"App Store: {facts['averageUserRating']} from {facts['userRatingCount']} ratings, "
