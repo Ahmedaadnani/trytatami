@@ -4,8 +4,8 @@
   "hash": "6f63a1852018ae99"
  },
  "/delete-account/": {
-  "date": "2026-12-05",
-  "hash": "7b23ff6073a9ad59"
+  "date": "2026-12-12",
+  "hash": "80a17d58367c47d6"
  },
  "/glossary/": {
   "date": "2026-12-11",
@@ -676,15 +676,15 @@
   "hash": "6d5a00fbd1d1f9b8"
  },
  "/privacy/": {
-  "date": "2026-12-05",
-  "hash": "84d550099dd1ed0c"
+  "date": "2026-12-12",
+  "hash": "91def6958cfd0c87"
  },
  "/support/": {
   "date": "2026-12-11",
   "hash": "be5b8925c2734aee"
  },
  "/terms/": {
-  "date": "2026-12-05",
-  "hash": "30726ca3e8f1ff0a"
+  "date": "2026-12-12",
+  "hash": "cb9cbb9210d75854"
  }
 }

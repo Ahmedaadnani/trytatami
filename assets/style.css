@@ -328,6 +328,7 @@ table.plans { width: 100%; border-collapse: collapse; font-size: 16px; }
 .site-footer a:hover { color: var(--ink); }
 .site-footer .social { display: inline-flex; align-items: center; gap: 6px; }
 .site-footer .social svg { width: 16px; height: 16px; }
+.site-footer .legal { flex-basis: 100%; margin: 0; font-size: 13px; }
 
 /* Legal and support pages */
 

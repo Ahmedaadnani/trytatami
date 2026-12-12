@@ -185,7 +185,7 @@ def header(path):
 def footer():
     return "\n".join([
         '<footer class="site-footer wrap">',
-        '  <span>© 2026 Ahmed Al-Adnani</span>',
+        '  <span>© 2026 Kuzushi Technologies Limited</span>',
         '  <nav aria-label="Footer">',
         '    <a href="/glossary/">Judo glossary</a>',
         '    <a href="/support/">Support</a>',
@@ -195,6 +195,7 @@ def footer():
         f'    <a class="social" href="https://www.tiktok.com/@try_tatami" rel="me noopener">{ICON_TIKTOK}TikTok</a>',
         f'    <a class="social" href="https://www.youtube.com/@trytatami" rel="me noopener">{ICON_YOUTUBE}YouTube</a>',
         '  </nav>',
+        '  <p class="legal">Registered in England and Wales, company number 17599102.</p>',
         '</footer>',
     ])
 
@@ -1262,7 +1263,7 @@ def app_facts_block():
         "url": SITE + "/", "installUrl": [f"https://apps.apple.com/app/id{APP_ID}", PLAY_URL],
         "image": SITE + "/assets/icon.png", "inLanguage": "en",
         "offers": {"@type": "Offer", "price": str(f["price"]), "priceCurrency": f["currency"]},
-        "author": {"@type": "Person", "name": "Ahmed Al-Adnani"},
+        "author": {"@type": "Organization", "name": "Kuzushi Technologies Limited", "url": SITE + "/"},
         "sameAs": ["https://apps.apple.com/app/id" + APP_ID, PLAY_URL, "https://www.instagram.com/trytatami/",
                    "https://www.tiktok.com/@try_tatami", "https://www.youtube.com/@trytatami"],
     }
