@@ -1256,8 +1256,8 @@ def app_facts_block():
     app = {
         "@type": "MobileApplication", "@id": SITE + "/#app",
         "name": f["trackName"], "alternateName": "Tatami",
-        "description": ("Learn the judo syllabus belt by belt: terms, throws, holds and transitions, with quizzes, "
-                        "belt tests, daily streaks and a map of 22,000+ judo clubs."),
+        "description": ("Learn judo belt by belt: the techniques, throws, holds, kata and Japanese terms for every "
+                        "grade, with quizzes, belt tests, daily streaks and a map of 22,000+ judo clubs."),
         "operatingSystem": f"iOS {f['minimumOsVersion']} or later, Android {ANDROID_MIN} or later",
         "applicationCategory": "EducationalApplication",
         "url": SITE + "/", "installUrl": [f"https://apps.apple.com/app/id{APP_ID}", PLAY_URL],
