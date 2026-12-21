@@ -1,0 +1,17 @@
+/* Kafeel's pages on trytatami.com: "Shrine at night" (dark) and "Shrine by day" (light). System fonts only. */
+:root { --bg:#F5F0E3; --card:#FCFAF4; --ink:#1B2620; --ink2:#5F6358; --gold:#806010; --line:rgba(128,96,16,.3); }
+@media (prefers-color-scheme: dark) { :root { --bg:#0B1411; --card:#12201B; --ink:#EDE6D3; --ink2:#A9A28F; --gold:#D9B44A; --line:rgba(217,180,74,.3); } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+h1, h2 { font-family: "Iowan Old Style", "Palatino", Georgia, serif; font-weight: 600; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: 2.4rem; margin: .4rem 0 .6rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; margin: 2.2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+a { color: var(--gold); }
+.mark { display:flex; align-items:center; gap:.6rem; color:var(--gold); text-decoration:none; font-family:"Iowan Old Style", Georgia, serif; font-size:1.25rem; }
+.mark svg { width:28px; height:28px; }
+.lede { color: var(--ink2); font-size: 1.1rem; }
+.updated { color: var(--ink2); font-size: .9rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1.3rem; margin: 1rem 0; }
+nav.links { display:flex; gap:1.2rem; flex-wrap:wrap; margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--line); font-size:.95rem; }
