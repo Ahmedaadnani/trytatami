@@ -1,14 +1,14 @@
 {
-  "checked": "2026-12-12",
+  "checked": "2026-12-22",
   "source": "https://itunes.apple.com/lookup?id=6802830885&country=gb",
   "storefront": "gb",
   "trackName": "Tatami: Learn Judo",
   "price": 0,
   "currency": "GBP",
   "averageUserRating": 5,
-  "userRatingCount": 5,
+  "userRatingCount": 6,
   "minimumOsVersion": "26.5",
-  "version": "2.1.6",
+  "version": "2.2",
   "genres": [
     "Education",
     "Sports"

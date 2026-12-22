@@ -1257,7 +1257,7 @@ def app_facts_block():
         "@type": "MobileApplication", "@id": SITE + "/#app",
         "name": f["trackName"], "alternateName": "Tatami",
         "description": ("Learn judo belt by belt: the techniques, throws, holds, kata and Japanese terms for every "
-                        "grade, with quizzes, belt tests, daily streaks and a map of 22,000+ judo clubs."),
+                        "grade, with quizzes, belt tests, daily streaks and a map of 24,000+ places to train judo."),
         "operatingSystem": f"iOS {f['minimumOsVersion']} or later, Android {ANDROID_MIN} or later",
         "applicationCategory": "EducationalApplication",
         "url": SITE + "/", "installUrl": [f"https://apps.apple.com/app/id{APP_ID}", PLAY_URL],
