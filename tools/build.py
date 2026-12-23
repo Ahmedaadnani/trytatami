@@ -1442,6 +1442,7 @@ def main():
     listed = [("/", "index.html"), ("/glossary/", "glossary/index.html")]
     listed += [(p.path, f"glossary/{p.slug}/index.html") for p in sorted(pages.values(), key=lambda p: p.slug)]
     listed += [("/support/", "support/index.html"), ("/privacy/", "privacy/index.html"), ("/delete-account/", "delete-account/index.html"), ("/terms/", "terms/index.html")]
+    listed += [("/kafeel/", "kafeel/index.html"), ("/kafeel/support/", "kafeel/support/index.html"), ("/kafeel/privacy/", "kafeel/privacy/index.html")]
     write_sitemap(listed)
 
     all_files = HAND_PAGES + glossary_files
