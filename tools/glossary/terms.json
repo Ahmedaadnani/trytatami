@@ -369,7 +369,7 @@
   },
   {
    "appBeltId": 1,
-   "appName": "De-ashi-barai",
+   "appName": "De-ashi-harai",
    "dan": 1,
    "english": "Advancing foot sweep",
    "explainOnly": false,
@@ -423,7 +423,7 @@
   },
   {
    "appBeltId": 1,
-   "appName": "Osoto-otoshi",
+   "appName": "O-soto-otoshi",
    "dan": 1,
    "english": "Major outer drop",
    "explainOnly": false,
@@ -477,7 +477,7 @@
   },
   {
    "appBeltId": 5,
-   "appName": "Soto-maki-komi",
+   "appName": "Soto-makikomi",
    "dan": 1,
    "english": "Outside winding throw",
    "explainOnly": false,
@@ -571,7 +571,7 @@
   },
   {
    "appBeltId": 6,
-   "appName": "Kata-ha-jime",
+   "appName": "Kataha-jime",
    "dan": 1,
    "english": "Single collar strangle",
    "explainOnly": false,
@@ -589,7 +589,7 @@
   },
   {
    "appBeltId": 6,
-   "appName": "San-gaku-jime",
+   "appName": "Sankaku-jime",
    "dan": 1,
    "english": "Triangular strangle",
    "explainOnly": false,
@@ -945,7 +945,7 @@
   },
   {
    "appBeltId": 5,
-   "appName": "Kata-te-jime",
+   "appName": "Katate-jime",
    "dan": 2,
    "english": "Strangle with one hand",
    "explainOnly": false,
@@ -1065,7 +1065,7 @@
   },
   {
    "appBeltId": 3,
-   "appName": "Tsuri-komi-goshi",
+   "appName": "Tsurikomi-goshi",
    "dan": 3,
    "english": "Drawing hip",
    "explainOnly": false,
@@ -1101,7 +1101,7 @@
   },
   {
    "appBeltId": 4,
-   "appName": "Sasae-tsuri-komi-ashi",
+   "appName": "Sasae-tsurikomi-ashi",
    "dan": 3,
    "english": "Propping drawing ankle",
    "explainOnly": false,
@@ -1391,7 +1391,7 @@
   },
   {
    "appBeltId": 6,
-   "appName": "Sode-tsuri-komi-goshi",
+   "appName": "Sode-tsurikomi-goshi",
    "dan": 4,
    "english": "Sleeve lift pull hip",
    "explainOnly": false,
@@ -1761,7 +1761,7 @@
   },
   {
    "appBeltId": 4,
-   "appName": "Okuri-ashi-barai",
+   "appName": "Okuri-ashi-harai",
    "dan": 5,
    "english": "Double foot sweep",
    "explainOnly": false,
@@ -2005,7 +2005,7 @@
   },
   {
    "appBeltId": 6,
-   "appName": "San-gaku-gatame",
+   "appName": "Sankaku-gatame",
    "dan": 5,
    "english": "Triangular armlock",
    "explainOnly": false,
@@ -2023,20 +2023,10 @@
   }
  ],
  "kodokanAppNames": {
-  "De-ashi-harai": "De-ashi-barai",
-  "Kataha-jime": "Kata-ha-jime",
-  "Katate-jime": "Kata-te-jime",
-  "O-soto-otoshi": "Osoto-otoshi",
-  "Okuri-ashi-harai": "Okuri-ashi-barai",
-  "Sankaku-jime": "San-gaku-jime",
-  "Sasae-tsurikomi-ashi": "Sasae-tsuri-komi-ashi",
   "Seoi-nage": "Morote-seoi-nage",
-  "Sode-tsurikomi-goshi": "Sode-tsuri-komi-goshi",
-  "Soto-makikomi": "Soto-maki-komi",
-  "Tsurikomi-goshi": "Tsuri-komi-goshi",
   "Ude-hishigi-hiza-gatame": "Hiza-gatame",
   "Ude-hishigi-juji-gatame": "Juji-gatame",
-  "Ude-hishigi-sankaku-gatame": "San-gaku-gatame",
+  "Ude-hishigi-sankaku-gatame": "Sankaku-gatame",
   "Ude-hishigi-ude-gatame": "Ude-gatame",
   "Ude-hishigi-waki-gatame": "Waki-gatame"
  },
@@ -2056,15 +2046,15 @@
    "throws": [
     "Uki-goshi",
     "Harai-goshi",
-    "Tsuri-komi-goshi"
+    "Tsurikomi-goshi"
    ]
   },
   {
    "english": "Foot throws",
    "family": "Ashi-waza",
    "throws": [
-    "Okuri-ashi-barai",
-    "Sasae-tsuri-komi-ashi",
+    "Okuri-ashi-harai",
+    "Sasae-tsurikomi-ashi",
     "Uchi-mata"
    ]
   },
@@ -2087,7 +2077,7 @@
    ]
   }
  ],
- "source": "Tatami/Content at 233ec3d 2026-11-26",
+ "source": "Tatami/Content at 0d01540 2026-12-23",
  "terms": [
   {
    "beltId": 1,
@@ -2098,14 +2088,8 @@
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Start",
-   "romaji": "Hajime"
-  },
-  {
-   "beltId": 1,
-   "category": "Terminology",
-   "english": "Full point",
-   "romaji": "Ippon"
+   "english": "Dojo mat",
+   "romaji": "Tatami"
   },
   {
    "beltId": 1,
@@ -2116,32 +2100,20 @@
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Judo practitioner",
-   "romaji": "Judoka"
-  },
-  {
-   "beltId": 1,
-   "category": "Terminology",
-   "english": "Stop",
-   "romaji": "Matte"
-  },
-  {
-   "beltId": 1,
-   "category": "Terminology",
    "english": "Judo belt",
    "romaji": "Obi"
   },
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Holding",
-   "romaji": "Osaekomi"
+   "english": "Judo footwear",
+   "romaji": "Zori"
   },
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Free practice",
-   "romaji": "Randori"
+   "english": "Judo practitioner",
+   "romaji": "Judoka"
   },
   {
    "beltId": 1,
@@ -2159,6 +2131,7 @@
    "beltId": 1,
    "category": "Terminology",
    "english": "Standing bow",
+   "hasPhoto": true,
    "romaji": "Tachi-rei",
    "videos": [
     {
@@ -2170,14 +2143,21 @@
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Dojo mat",
-   "romaji": "Tatami"
+   "english": "Kneeling bow",
+   "hasPhoto": true,
+   "romaji": "Za-rei",
+   "videos": [
+    {
+     "title": "Kodokan video",
+     "url": "https://www.youtube.com/watch?v=BBZG9N4cW0U&t=28s"
+    }
+   ]
   },
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Hold broken",
-   "romaji": "Toketa"
+   "english": "Free practice",
+   "romaji": "Randori"
   },
   {
    "beltId": 1,
@@ -2194,33 +2174,45 @@
   {
    "beltId": 1,
    "category": "Terminology",
+   "english": "Start",
+   "romaji": "Hajime"
+  },
+  {
+   "beltId": 1,
+   "category": "Terminology",
+   "english": "Stop",
+   "romaji": "Matte"
+  },
+  {
+   "beltId": 1,
+   "category": "Terminology",
+   "english": "Holding",
+   "romaji": "Osaekomi"
+  },
+  {
+   "beltId": 1,
+   "category": "Terminology",
+   "english": "Hold broken",
+   "romaji": "Toketa"
+  },
+  {
+   "beltId": 1,
+   "category": "Terminology",
    "english": "Half point",
    "romaji": "Waza-ari"
   },
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Kneeling bow",
-   "romaji": "Za-rei",
-   "videos": [
-    {
-     "title": "Kodokan video",
-     "url": "https://www.youtube.com/watch?v=BBZG9N4cW0U&t=28s"
-    }
-   ]
-  },
-  {
-   "beltId": 1,
-   "category": "Terminology",
-   "english": "Judo footwear",
-   "romaji": "Zori"
+   "english": "Full point",
+   "romaji": "Ippon"
   },
   {
    "beltId": 1,
    "category": "Breakfalls",
    "english": "Rear breakfall",
    "hasPhoto": true,
-   "romaji": "Ushiro Ukemi",
+   "romaji": "Ushiro-ukemi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2233,7 +2225,7 @@
    "category": "Breakfalls",
    "english": "Side breakfall",
    "hasPhoto": true,
-   "romaji": "Yoko Ukemi",
+   "romaji": "Yoko-ukemi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2246,7 +2238,7 @@
    "category": "Breakfalls",
    "english": "Forward rolling breakfall",
    "hasPhoto": true,
-   "romaji": "Mae Mawari Ukemi",
+   "romaji": "Mae-mawari-ukemi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2260,7 +2252,7 @@
    "english": "Advancing foot sweep",
    "hasPhoto": true,
    "kodokanName": "De-ashi-harai",
-   "romaji": "De-ashi-barai",
+   "romaji": "De-ashi-harai",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2274,7 +2266,7 @@
    "english": "Major outer drop",
    "hasPhoto": true,
    "kodokanName": "O-soto-otoshi",
-   "romaji": "Osoto-otoshi",
+   "romaji": "O-soto-otoshi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2361,10 +2353,10 @@
    "category": "Transitions",
    "english": "Advancing foot sweep into chest hold",
    "hasPhoto": true,
-   "romaji": "De-ashi-barai → Mune-gatame",
+   "romaji": "De-ashi-harai → Mune-gatame",
    "videos": [
     {
-     "title": "De-ashi-barai",
+     "title": "De-ashi-harai",
      "url": "https://www.youtube.com/watch?v=4BUUvqxi_Kk"
     }
    ]
@@ -2374,10 +2366,10 @@
    "category": "Transitions",
    "english": "Major outer drop into scarf hold",
    "hasPhoto": true,
-   "romaji": "Osoto-otoshi → Kesa-gatame",
+   "romaji": "O-soto-otoshi → Kesa-gatame",
    "videos": [
     {
-     "title": "Osoto-otoshi",
+     "title": "O-soto-otoshi",
      "url": "https://www.youtube.com/watch?v=2DsVvDw7b8g"
     },
     {
@@ -2421,7 +2413,7 @@
    "category": "Breakfalls",
    "english": "Forward rolling breakfall (standing/kneeling)",
    "hasPhoto": true,
-   "romaji": "Mae Mawari Ukemi",
+   "romaji": "Mae-mawari-ukemi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2434,7 +2426,7 @@
    "category": "Breakfalls",
    "english": "Forward breakfall",
    "hasPhoto": true,
-   "romaji": "Mae Ukemi",
+   "romaji": "Mae-ukemi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2572,6 +2564,7 @@
    "beltId": 2,
    "category": "Transitions",
    "english": "Body drop into side four quarters hold",
+   "hasPhoto": true,
    "romaji": "Tai-otoshi → Yoko-shiho-gatame",
    "videos": [
     {
@@ -2588,6 +2581,7 @@
    "beltId": 2,
    "category": "Transitions",
    "english": "One arm shoulder throw into upper four quarters hold",
+   "hasPhoto": true,
    "romaji": "Ippon-seoi-nage → Kami-shiho-gatame",
    "videos": [
     {
@@ -2604,6 +2598,7 @@
    "beltId": 2,
    "category": "Transitions",
    "english": "Major inner reaping into lengthwise four quarters hold",
+   "hasPhoto": true,
    "romaji": "O-uchi-gari → Tate-shiho-gatame",
    "videos": [
     {
@@ -2722,7 +2717,7 @@
    "beltId": 2,
    "category": "Terminology",
    "english": "Right natural posture",
-   "romaji": "Migi Shizentai",
+   "romaji": "Migi-shizen-tai",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2734,7 +2729,7 @@
    "beltId": 2,
    "category": "Terminology",
    "english": "Left natural posture",
-   "romaji": "Hidari Shizentai",
+   "romaji": "Hidari-shizen-tai",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2762,7 +2757,7 @@
    "english": "Drawing hip",
    "hasPhoto": true,
    "kodokanName": "Tsurikomi-goshi",
-   "romaji": "Tsuri-komi-goshi",
+   "romaji": "Tsurikomi-goshi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -2882,6 +2877,7 @@
    "beltId": 3,
    "category": "Transitions",
    "english": "Major inner reaping into minor inner reaping",
+   "hasPhoto": true,
    "romaji": "O-uchi-gari → Ko-uchi-gari",
    "videos": [
     {
@@ -2898,6 +2894,7 @@
    "beltId": 3,
    "category": "Transitions",
    "english": "Minor inner reaping into major outer reaping",
+   "hasPhoto": true,
    "romaji": "Ko-uchi-gari → O-soto-gari",
    "videos": [
     {
@@ -2913,7 +2910,20 @@
   {
    "beltId": 3,
    "category": "Transitions",
+   "english": "Minor inner reaping into major outer hook",
+   "romaji": "Ko-uchi-gari → O-soto-gake",
+   "videos": [
+    {
+     "title": "Ko-uchi-gari",
+     "url": "https://www.youtube.com/watch?v=3Jb3tZvr9Ng"
+    }
+   ]
+  },
+  {
+   "beltId": 3,
+   "category": "Transitions",
    "english": "Minor inner reaping into two handed shoulder throw",
+   "hasPhoto": true,
    "romaji": "Ko-uchi-gari → Morote-seoi-nage",
    "videos": [
     {
@@ -2930,6 +2940,7 @@
    "beltId": 3,
    "category": "Transitions",
    "english": "One arm shoulder throw into minor inner reaping",
+   "hasPhoto": true,
    "romaji": "Ippon-seoi-nage → Ko-uchi-gari",
    "videos": [
     {
@@ -2946,6 +2957,7 @@
    "beltId": 3,
    "category": "Transitions",
    "english": "Shoulder drop combination sequences",
+   "hasPhoto": true,
    "romaji": "Seoi-otoshi combinations",
    "videos": [
     {
@@ -2958,14 +2970,14 @@
    "beltId": 3,
    "category": "Counters",
    "english": "Major inner reaping countered by drawing hip",
-   "romaji": "O-uchi-gari countered by Tsuri-komi-goshi",
+   "romaji": "O-uchi-gari countered by Tsurikomi-goshi",
    "videos": [
     {
      "title": "O-uchi-gari",
      "url": "https://www.youtube.com/watch?v=0itJFhV9pDQ"
     },
     {
-     "title": "Tsuri-komi-goshi",
+     "title": "Tsurikomi-goshi",
      "url": "https://www.youtube.com/watch?v=McfzA0yRVt4"
     }
    ]
@@ -2983,6 +2995,22 @@
     {
      "title": "Ko-soto-gake",
      "url": "https://www.youtube.com/watch?v=8b6kY4s4zH4"
+    }
+   ]
+  },
+  {
+   "beltId": 3,
+   "category": "Counters",
+   "english": "Body drop countered by minor outer reaping",
+   "romaji": "Tai-otoshi countered by Ko-soto-gari",
+   "videos": [
+    {
+     "title": "Tai-otoshi",
+     "url": "https://www.youtube.com/watch?v=4x6S3Q-Ktv8"
+    },
+    {
+     "title": "Ko-soto-gari",
+     "url": "https://www.youtube.com/watch?v=jeQ541ScLB4"
     }
    ]
   },
@@ -3032,7 +3060,7 @@
    "beltId": 3,
    "category": "Terminology",
    "english": "Two waza-ari scores ippon",
-   "romaji": "Waza-ari awasete-ippon"
+   "romaji": "Waza-ari-awasete-ippon"
   },
   {
    "beltId": 3,
@@ -3094,7 +3122,7 @@
    "english": "Propping drawing ankle",
    "hasPhoto": true,
    "kodokanName": "Sasae-tsurikomi-ashi",
-   "romaji": "Sasae-tsuri-komi-ashi",
+   "romaji": "Sasae-tsurikomi-ashi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -3122,7 +3150,7 @@
    "english": "Double foot sweep",
    "hasPhoto": true,
    "kodokanName": "Okuri-ashi-harai",
-   "romaji": "Okuri-ashi-barai",
+   "romaji": "Okuri-ashi-harai",
    "videos": [
     {
      "title": "Kodokan video",
@@ -3255,6 +3283,12 @@
   {
    "beltId": 4,
    "category": "Terminology",
+   "english": "\"I give up\": said, or shown by tapping twice, to submit to an armlock or strangle",
+   "romaji": "Maitta"
+  },
+  {
+   "beltId": 4,
+   "category": "Terminology",
    "english": "Counter techniques",
    "romaji": "Kaeshi-waza"
   },
@@ -3344,7 +3378,7 @@
    "english": "Outside winding throw",
    "hasPhoto": true,
    "kodokanName": "Soto-makikomi",
-   "romaji": "Soto-maki-komi",
+   "romaji": "Soto-makikomi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -3434,7 +3468,7 @@
    "english": "Strangle with one hand",
    "hasPhoto": true,
    "kodokanName": "Katate-jime",
-   "romaji": "Kata-te-jime",
+   "romaji": "Katate-jime",
    "videos": [
     {
      "title": "Kodokan video",
@@ -3446,6 +3480,7 @@
    "beltId": 5,
    "category": "Transitions",
    "english": "Broken scarf hold into entangled armlock",
+   "hasPhoto": true,
    "romaji": "Kuzure-kesa-gatame → Ude-garami",
    "videos": [
     {
@@ -3460,6 +3495,60 @@
   },
   {
    "beltId": 5,
+   "category": "Transitions",
+   "english": "Hip strangle when uke drops for Seoi-otoshi: tori moves to uke's head, an arm round under the neck to the collar, and sinks beside uke so the hip bears down",
+   "romaji": "Koshi-jime (against Seoi-otoshi)"
+  },
+  {
+   "beltId": 5,
+   "category": "Transitions",
+   "english": "Sliding collar strangle when uke drops for Seoi-otoshi: tori goes over uke's back, takes the collars, rolls back with uke on top and strangles from underneath",
+   "romaji": "Okuri-eri-jime (against Seoi-otoshi)",
+   "videos": [
+    {
+     "title": "Kodokan video",
+     "url": "https://www.youtube.com/watch?v=EiqyoVcIAi8"
+    }
+   ]
+  },
+  {
+   "beltId": 5,
+   "category": "Transitions",
+   "english": "One-hand strangle on uke on all fours: a hand deep in the collar under uke's neck, tori rolls over uke's shoulder and finishes behind, forearm across the throat",
+   "romaji": "Katate-jime (uke on all fours)",
+   "videos": [
+    {
+     "title": "Kodokan video",
+     "url": "https://www.youtube.com/watch?v=cHeIs-fSqwE"
+    }
+   ]
+  },
+  {
+   "beltId": 5,
+   "category": "Transitions",
+   "english": "Normal cross strangle with uke on their back between tori's legs: tori sits astride, wrists crossed, both thumbs inside the collar",
+   "romaji": "Nami-juji-jime (uke underneath)",
+   "videos": [
+    {
+     "title": "Kodokan video",
+     "url": "https://www.youtube.com/watch?v=k2cHry9HByQ"
+    }
+   ]
+  },
+  {
+   "beltId": 5,
+   "category": "Transitions",
+   "english": "Reverse cross strangle from underneath, uke between tori's legs: wrists crossed, fingers inside the collar, pulling uke down",
+   "romaji": "Gyaku-juji-jime (uke on top)",
+   "videos": [
+    {
+     "title": "Kodokan video",
+     "url": "https://www.youtube.com/watch?v=t3tQriIPdlI"
+    }
+   ]
+  },
+  {
+   "beltId": 5,
    "category": "Terminology",
    "english": "Strangles",
    "romaji": "Shime-waza"
@@ -3469,6 +3558,30 @@
    "category": "Terminology",
    "english": "Free practice / sparring",
    "romaji": "Randori (Blue Belt)"
+  },
+  {
+   "beltId": 5,
+   "category": "Terminology",
+   "english": "Sacrifice throws: tori falls to the mat to throw uke",
+   "romaji": "Sutemi-waza"
+  },
+  {
+   "beltId": 5,
+   "category": "Terminology",
+   "english": "Rear sacrifice throws: tori falls straight back, as in Tomoe-nage",
+   "romaji": "Ma-sutemi-waza"
+  },
+  {
+   "beltId": 5,
+   "category": "Terminology",
+   "english": "Side sacrifice throws: tori falls onto their side, as in Tani-otoshi and Yoko-guruma",
+   "romaji": "Yoko-sutemi-waza"
+  },
+  {
+   "beltId": 5,
+   "category": "Terminology",
+   "english": "Winding: tori wraps uke round their own body and falls with them, as in Soto-makikomi",
+   "romaji": "Makikomi"
   },
   {
    "beltId": 6,
@@ -3560,7 +3673,7 @@
    "english": "Sleeve lift pull hip",
    "hasPhoto": true,
    "kodokanName": "Sode-tsurikomi-goshi",
-   "romaji": "Sode-tsuri-komi-goshi",
+   "romaji": "Sode-tsurikomi-goshi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -3584,11 +3697,47 @@
   },
   {
    "beltId": 6,
+   "category": "Throws",
+   "english": "As in the Nage-no-kata: both in jigotai, hand under uke's armpit onto the back, tori falls back with the instep behind uke's knee",
+   "romaji": "Sumi-gaeshi (defensive posture)",
+   "videos": [
+    {
+     "title": "Sumi-gaeshi",
+     "url": "https://www.youtube.com/watch?v=5VhduA5xkbA"
+    }
+   ]
+  },
+  {
+   "beltId": 6,
+   "category": "Throws",
+   "english": "From an ordinary sleeve-and-lapel grip: break uke forward, lie back and lift uke's inner thigh with the shin",
+   "romaji": "Sumi-gaeshi (sleeve and lapel)",
+   "videos": [
+    {
+     "title": "Sumi-gaeshi",
+     "url": "https://www.youtube.com/watch?v=5VhduA5xkbA"
+    }
+   ]
+  },
+  {
+   "beltId": 6,
+   "category": "Throws",
+   "english": "When uke bends forward, reach over the back to the belt, fall back and flip uke over. The Kodokan calls this Hikikomi-gaeshi",
+   "romaji": "Sumi-gaeshi (belt grip)",
+   "videos": [
+    {
+     "title": "Kodokan video",
+     "url": "https://www.youtube.com/watch?v=92zUYWBp5N8"
+    }
+   ]
+  },
+  {
+   "beltId": 6,
    "category": "Submissions",
    "english": "Single collar strangle",
    "hasPhoto": true,
    "kodokanName": "Kataha-jime",
-   "romaji": "Kata-ha-jime",
+   "romaji": "Kataha-jime",
    "videos": [
     {
      "title": "Kodokan video",
@@ -3628,7 +3777,7 @@
    "english": "Triangular strangle",
    "hasPhoto": true,
    "kodokanName": "Sankaku-jime",
-   "romaji": "San-gaku-jime",
+   "romaji": "Sankaku-jime",
    "videos": [
     {
      "title": "Kodokan video",
@@ -3642,7 +3791,7 @@
    "english": "Triangular armlock",
    "hasPhoto": true,
    "kodokanName": "Ude-hishigi-sankaku-gatame",
-   "romaji": "San-gaku-gatame",
+   "romaji": "Sankaku-gatame",
    "videos": [
     {
      "title": "Kodokan video",
@@ -3654,16 +3803,17 @@
    "beltId": 6,
    "category": "Submissions",
    "english": "Triangular strangle and hold-down",
-   "romaji": "San-gaku-osae-gatame"
+   "romaji": "Sankaku-osae-gatame"
   },
   {
    "beltId": 6,
    "category": "Transitions",
-   "english": "Single collar strangle entered with a roll",
-   "romaji": "Kata-ha-jime (with roll)",
+   "english": "Single collar strangle when uke is on all fours: often entered with a roll",
+   "hasPhoto": true,
+   "romaji": "Kataha-jime (uke on all fours)",
    "videos": [
     {
-     "title": "Kata-ha-jime",
+     "title": "Kataha-jime",
      "url": "https://www.youtube.com/watch?v=yaTGgRjnwB8"
     }
    ]
@@ -3672,14 +3822,15 @@
    "beltId": 6,
    "category": "Transitions",
    "english": "Complex entry into triangular strangle, transitioning to triangular armlock or hold-down",
-   "romaji": "San-gaku-jime → San-gaku-gatame / San-gaku-osae-gatame",
+   "hasPhoto": true,
+   "romaji": "Sankaku-jime → Sankaku-gatame / Sankaku-osae-gatame",
    "videos": [
     {
-     "title": "San-gaku-jime",
+     "title": "Sankaku-jime",
      "url": "https://www.youtube.com/watch?v=lq1CUBRAm7s"
     },
     {
-     "title": "San-gaku-gatame",
+     "title": "Sankaku-gatame",
      "url": "https://www.youtube.com/watch?v=WefAmW4azhk"
     }
    ]
@@ -3688,6 +3839,7 @@
    "beltId": 6,
    "category": "Transitions",
    "english": "Standing to groundwork transitions",
+   "hasPhoto": true,
    "romaji": "Tachi-waza → Ne-waza"
   },
   {
@@ -3726,6 +3878,7 @@
    "beltId": 6,
    "category": "Transitions",
    "english": "Inner thigh throw into corner throw",
+   "hasPhoto": true,
    "romaji": "Uchi-mata → Sumi-gaeshi",
    "videos": [
     {
@@ -3743,6 +3896,48 @@
    "category": "Terminology",
    "english": "Groundwork technique",
    "romaji": "Ne-waza"
+  },
+  {
+   "beltId": 6,
+   "category": "Terminology",
+   "english": "Basic natural posture: upright and relaxed, feet level and about shoulder-width apart",
+   "romaji": "Shizen-hontai"
+  },
+  {
+   "beltId": 6,
+   "category": "Terminology",
+   "english": "Basic defensive posture: feet wide, knees bent, hips low",
+   "romaji": "Jigo-hontai"
+  },
+  {
+   "beltId": 6,
+   "category": "Terminology",
+   "english": "Following steps: one foot leads and the other follows, never passing it",
+   "romaji": "Tsugi-ashi"
+  },
+  {
+   "beltId": 6,
+   "category": "Terminology",
+   "english": "Walking steps: the feet pass each other, as in ordinary walking",
+   "romaji": "Ayumi-ashi"
+  },
+  {
+   "beltId": 6,
+   "category": "Terminology",
+   "english": "The front of the dojo: kata starts and ends with a standing bow to it",
+   "romaji": "Shomen"
+  },
+  {
+   "beltId": 6,
+   "category": "Terminology",
+   "english": "Kneeling on the left knee, right knee up and hand on it: Katame-no-kata's ready posture",
+   "romaji": "Kyoshi"
+  },
+  {
+   "beltId": 6,
+   "category": "Terminology",
+   "english": "Knee-walking in kyoshi: the right foot steps, then the left knee slides up behind it",
+   "romaji": "Shikko"
   },
   {
    "beltId": 1,
@@ -3843,7 +4038,7 @@
    "beltId": 1,
    "category": "Judo Knowledge",
    "english": "Foot or leg",
-   "example": "De-ashi-barai is the advancing foot sweep.",
+   "example": "De-ashi-harai is the advancing foot sweep.",
    "romaji": "Ashi",
    "topic": "Name decoder"
   },
@@ -3851,7 +4046,7 @@
    "beltId": 1,
    "category": "Judo Knowledge",
    "english": "Sweep",
-   "example": "Harai-goshi is the sweeping hip throw. Inside a name the H often becomes a B, so you'll see both De-ashi-barai and De-ashi-harai.",
+   "example": "Harai-goshi is the sweeping hip throw. After another word it's often said, and written, barai: De-ashi-harai is also spelt De-ashi-barai.",
    "romaji": "Barai / Harai",
    "topic": "Name decoder"
   },
@@ -3875,7 +4070,7 @@
    "beltId": 1,
    "category": "Judo Knowledge",
    "english": "Drop",
-   "example": "In Osoto-otoshi, Tai-otoshi and Seoi-otoshi uke is dropped rather than lifted.",
+   "example": "In O-soto-otoshi, Tai-otoshi and Seoi-otoshi uke is dropped rather than lifted.",
    "romaji": "Otoshi",
    "topic": "Name decoder"
   },
@@ -4190,14 +4385,14 @@
   {
    "beltId": 6,
    "category": "Judo Knowledge",
-   "english": "Forms: set patterns of techniques, practised with a partner",
+   "english": "Forms: set patterns of attack and defence, practised with a partner",
    "romaji": "Kata",
    "topic": "Kata"
   },
   {
    "beltId": 6,
    "category": "Judo Knowledge",
-   "english": "The forms of throwing: 15 throws in 5 sets of 3",
+   "english": "The forms of throwing: 15 throws in 5 sets of 3, each done on both sides",
    "romaji": "Nage-no-kata",
    "topic": "Kata",
    "videos": [
@@ -4214,42 +4409,7 @@
   {
    "beltId": 6,
    "category": "Judo Knowledge",
-   "english": "Nage-no-kata set 1: Uki-otoshi, Seoi-nage, Kata-guruma",
-   "romaji": "Te-waza set",
-   "topic": "Kata"
-  },
-  {
-   "beltId": 6,
-   "category": "Judo Knowledge",
-   "english": "Nage-no-kata set 2: Uki-goshi, Harai-goshi, Tsuri-komi-goshi",
-   "romaji": "Koshi-waza set",
-   "topic": "Kata"
-  },
-  {
-   "beltId": 6,
-   "category": "Judo Knowledge",
-   "english": "Nage-no-kata set 3: Okuri-ashi-barai, Sasae-tsuri-komi-ashi, Uchi-mata",
-   "romaji": "Ashi-waza set",
-   "topic": "Kata"
-  },
-  {
-   "beltId": 6,
-   "category": "Judo Knowledge",
-   "english": "Nage-no-kata set 4: Tomoe-nage, Ura-nage, Sumi-gaeshi",
-   "romaji": "Ma-sutemi-waza set",
-   "topic": "Kata"
-  },
-  {
-   "beltId": 6,
-   "category": "Judo Knowledge",
-   "english": "Nage-no-kata set 5: Yoko-gake, Yoko-guruma, Uki-waza",
-   "romaji": "Yoko-sutemi-waza set",
-   "topic": "Kata"
-  },
-  {
-   "beltId": 6,
-   "category": "Judo Knowledge",
-   "english": "The forms of grappling: 15 techniques in 3 sets of 5",
+   "english": "The forms of grappling: 15 holds, strangles and armlocks in 3 sets of 5, done on one side",
    "romaji": "Katame-no-kata",
    "topic": "Kata",
    "videos": [
@@ -4266,22 +4426,64 @@
   {
    "beltId": 6,
    "category": "Judo Knowledge",
-   "english": "Katame-no-kata set 1: Kesa-gatame, Kata-gatame, Kami-shiho-gatame, Yoko-shiho-gatame, Kuzure-kami-shiho-gatame",
-   "romaji": "Osaekomi-waza set",
+   "english": "Facing each other about 5.5 m apart. Seen from the front of the dojo, tori is on the right",
+   "romaji": "Where they stand",
    "topic": "Kata"
   },
   {
    "beltId": 6,
    "category": "Judo Knowledge",
-   "english": "Katame-no-kata set 2: Kata-juji-jime, Hadaka-jime, Okuri-eri-jime, Kata-ha-jime, Gyaku-juji-jime",
-   "romaji": "Shime-waza set",
+   "english": "A standing bow to the front together, then they turn to each other for a kneeling bow",
+   "romaji": "Bowing in",
    "topic": "Kata"
   },
   {
    "beltId": 6,
    "category": "Judo Knowledge",
-   "english": "Katame-no-kata set 3: Ude-garami, Ude-hishigi-juji-gatame, Ude-hishigi-ude-gatame, Ude-hishigi-hiza-gatame, Ashi-garami",
-   "romaji": "Kansetsu-waza set",
+   "english": "In the kneeling bow, kneel left knee first and rise right knee first",
+   "romaji": "Left down, right up",
+   "topic": "Kata"
+  },
+  {
+   "beltId": 6,
+   "category": "Judo Knowledge",
+   "english": "After the bows, both step forward, left foot first, into shizen-hontai, then walk in",
+   "romaji": "Opening the kata",
+   "topic": "Kata"
+  },
+  {
+   "beltId": 6,
+   "category": "Judo Knowledge",
+   "english": "Each Nage-no-kata throw is done twice, uke attacking on the right first. The Katame-no-kata is done once",
+   "romaji": "Right, then left",
+   "topic": "Kata"
+  },
+  {
+   "beltId": 6,
+   "category": "Judo Knowledge",
+   "english": "In four Nage-no-kata throws uke strikes down at the top of tori's head: Seoi-nage, Uki-goshi, Ura-nage and Yoko-guruma",
+   "romaji": "Uke's strike",
+   "topic": "Kata"
+  },
+  {
+   "beltId": 6,
+   "category": "Judo Knowledge",
+   "english": "In the Nage-no-kata: back to their places, straighten their judogi, turn without showing their backs to the front, and walk in again",
+   "romaji": "Between the sets",
+   "topic": "Kata"
+  },
+  {
+   "beltId": 6,
+   "category": "Judo Knowledge",
+   "english": "Uke's signal to give up in the Katame-no-kata: two taps on tori or the mat, or with a foot if no hand is free",
+   "romaji": "Mairi",
+   "topic": "Kata"
+  },
+  {
+   "beltId": 6,
+   "category": "Judo Knowledge",
+   "english": "The opening in reverse: back to their places, a kneeling bow, then a standing bow to the front",
+   "romaji": "Bowing out",
    "topic": "Kata"
   }
  ]

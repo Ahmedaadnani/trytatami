@@ -18,13 +18,17 @@ content="$app/Tatami/Content"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-# Top-level code only compiles in a file called main.swift.
+# Top-level code only compiles in a file called main.swift. The app's content
+# leans on its theme and quiz model, so it's built the way the app's own
+# Tools/export-widget-moves.sh does it: Mac Catalyst, with the export's stubs.
 cp "$here/export.swift" "$work/main.swift"
-swiftc -O -o "$work/export" \
-    "$content/JudoTerm.swift" "$content/KodokanVideos.swift" \
-    "$content/MoveOfTheDay.swift" "$content/TechniqueBreakdowns.swift" \
-    "$content/BlackBeltSyllabus.swift" "$content/BeltLesson.swift" \
-    "$work/main.swift"
+sdk=$(xcrun --sdk macosx --show-sdk-path)
+swiftc -O -target arm64-apple-ios26.0-macabi -sdk "$sdk" \
+    -F "$sdk/System/iOSSupport/System/Library/Frameworks" \
+    -I "$sdk/System/iOSSupport/usr/lib/swift" -L "$sdk/System/iOSSupport/usr/lib/swift" \
+    -Xlinker -rpath -Xlinker /System/iOSSupport/usr/lib/swift \
+    -o "$work/export" "$content"/*.swift "$app/Tatami/Theme.swift" "$app/Tatami/QuizModel.swift" \
+    "$app/Tools/android-export/Stubs.swift" "$work/main.swift"
 "$work/export" "$here/terms.json"
 
 commit=$(git -C "$app" log -1 --format='%h %cs' -- Tatami/Content 2>/dev/null || true)

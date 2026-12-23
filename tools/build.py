@@ -109,7 +109,35 @@ def e(text):
     return html.escape(str(text), quote=True)
 
 
+# Names the app respelt the Kodokan's way (2.0.1), with how they were written before. Their pages keep
+# the address they were first published at, and still say the older spelling, which people search for.
+RESPELT = {
+    "De-ashi-harai": "De-ashi-barai", "Okuri-ashi-harai": "Okuri-ashi-barai", "O-soto-otoshi": "Osoto-otoshi",
+    "Tsurikomi-goshi": "Tsuri-komi-goshi", "Sasae-tsurikomi-ashi": "Sasae-tsuri-komi-ashi",
+    "Sode-tsurikomi-goshi": "Sode-tsuri-komi-goshi", "Soto-makikomi": "Soto-maki-komi",
+    "Katate-jime": "Kata-te-jime", "Kataha-jime": "Kata-ha-jime", "Sankaku-jime": "San-gaku-jime",
+    "Sankaku-gatame": "San-gaku-gatame", "Sankaku-osae-gatame": "San-gaku-osae-gatame",
+    "Migi-shizen-tai": "Migi Shizentai", "Hidari-shizen-tai": "Hidari Shizentai",
+}
+
+KATAME_NO_KATA = [
+    ("Osaekomi-waza", ["Kesa-gatame", "Kata-gatame", "Kami-shiho-gatame", "Yoko-shiho-gatame", "Kuzure-kami-shiho-gatame"]),
+    ("Shime-waza", ["Kata-juji-jime", "Hadaka-jime", "Okuri-eri-jime", "Kataha-jime", "Gyaku-juji-jime"]),
+    ("Kansetsu-waza", ["Ude-garami", "Ude-hishigi-juji-gatame", "Ude-hishigi-ude-gatame", "Ude-hishigi-hiza-gatame", "Ashi-garami"]),
+]
+
+
+def short_meaning(meaning):
+    """("the front of the dojo", "kata starts and ends…") for a term whose English is a definition with a
+    colon: the first part is what it means. The whole of it is still the page's own line."""
+    first, colon, rest = meaning.partition(": ")
+    if colon and first.startswith("‘") and first.endswith("’"):   # “I give up”, not “‘I give up’”
+        first = first[1:-1]
+    return (first, rest) if colon else (meaning, "")
+
+
 def slugify(name):
+    name = RESPELT.get(name, name)
     return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("’", "").replace("'", "")).strip("-")
 
 
@@ -367,7 +395,8 @@ def build_glossary(data):
         if page_named(r):   # the same move again at a later belt
             page_named(r).belts.append((t["beltId"], t["english"]))
             continue
-        page = add(Page(slugify(r), r, t["english"], kind))
+        # “"I give up": said…” would put quotes inside quotes on the page.
+        page = add(Page(slugify(r), r, re.sub(r'"([^"]+)"', r"‘\1’", t["english"]), kind))
         page.belts.append((t["beltId"], None))
         page.videos = t.get("videos", [])
         page.has_photo = bool(t.get("hasPhoto"))
@@ -440,6 +469,13 @@ def build_glossary(data):
             page.also.append((kodokan, "the Kodokan’s name"))
         if page:
             by_name.setdefault(kodokan.lower(), page)
+
+    # The other common spelling, so a search for it still finds the page.
+    for name, before in RESPELT.items():
+        page = page_named(name)
+        if page and before.replace(" ", "-").lower() != name.lower():
+            page.also.append((before, "a common spelling"))
+            by_name.setdefault(before.lower(), page)
 
     # The words technique names are built from (Red Belt's Name Decoder).
     part_meaning = {}   # spelling -> (short meaning, page)
@@ -569,42 +605,41 @@ def build_glossary(data):
         raise SystemExit(f"Nage-no-kata has {n} throws in terms.json, not 15")
     nage.summary = ("Nage-no-kata is the Kodokan’s forms of throwing: 15 throws, done in pairs on both sides, in "
                     "five sets of three. It’s on the Brown Belt syllabus, and the full kata is needed for 1st Dan.")
-    nage.cta_line = "Nage-no-kata is in Tatami at Brown Belt, and in Black Belt with all 15 throws in order."
+    nage.cta_line = "Nage-no-kata has its own Brown Belt lesson in Tatami, all 15 throws in order, and it’s in Black Belt too."
 
-    # Katame-no-kata's sets come from the app's own lines ("Katame-no-kata set 1:
-    # Kesa-gatame, …"), so check all 15 are there and every one has a page.
-    katame_count = 0
-    for t in knowledge("Kata"):
-        m = re.match(r"Katame-no-kata set (\d): (.+)$", t["english"])
-        if not m:
-            continue
-        set_no, names = int(m.group(1)), [x.strip() for x in m.group(2).split(",")]
-        family = t["romaji"].replace(" set", "")
+    # Katame-no-kata, in Kodokan order. The app teaches it as its own lesson, not as lines of
+    # terms, so the three sets are written here; every technique must have a page.
+    for set_no, (family, names) in enumerate(KATAME_NO_KATA, start=1):
         items = []
         for name in names:
             target = by_name.get(name.lower())
             if target is None:
                 raise SystemExit(f"Katame-no-kata's {name!r} has no glossary page")
-            katame_count += 1
             items.append(dict(name=name, what=f"{target.english}.", href=target.path, belt=target.belt))
             target.kata.append((katame, f"Set {set_no} ({family})"))
         katame.sections.append(Section(slugify(family), f"Set {set_no} · {family} · "
                                        f"{data['familyEnglish'].get(family, '')}", items, ordered=True))
-        index_rows.append(("code", t["romaji"], t["english"], 6, f"{katame.path}#{slugify(family)}"))
-    if katame_count != 15:
-        raise SystemExit(f"Katame-no-kata has {katame_count} techniques in terms.json, not 15")
+        index_rows.append(("code", f"{family} set", f"Katame-no-kata set {set_no}: {', '.join(names)}", 6,
+                           f"{katame.path}#{slugify(family)}"))
+    # How a kata is done (the bows, the opening, uke's strike): rows on the kata page.
+    kata_steps = []
     for t in knowledge("Kata"):
-        if not t["romaji"].endswith(" set") and t["romaji"] not in ("Kata", "Nage-no-kata", "Katame-no-kata"):
-            index_rows.append(("code", t["romaji"], t["english"], 6, kata.path))
+        if t["romaji"] in ("Kata", "Nage-no-kata", "Katame-no-kata"):
+            continue
+        sid = slugify(t["romaji"])
+        kata_steps.append(dict(sid=sid, name=t["romaji"], what=ensure_stop(t["english"]), belt=t["beltId"]))
+        index_rows.append(("code", t["romaji"], t["english"], 6, f"{kata.path}#{sid}"))
     katame.summary = ("Katame-no-kata is the Kodokan’s forms of grappling: 15 techniques in three sets of five, "
                       "holds, strangles and armlocks. Brown Belt can show one set; the whole kata is for 2nd Dan.")
-    katame.cta_line = "Katame-no-kata is in Tatami’s Brown Belt kata lesson, set by set."
-    kata.summary = ("Kata are set patterns of techniques, practised with a partner. The two you meet first are "
+    katame.cta_line = "Katame-no-kata has its own Brown Belt lesson in Tatami, technique by technique."
+    kata.summary = ("The two kata you meet first in judo are "
                     "Nage-no-kata, the forms of throwing, and Katame-no-kata, the forms of grappling.")
     kata.sections.append(Section("the-kata", "Two kata on the syllabus", [
         dict(name="Nage-no-kata", what=nage.english, href=nage.path, belt=6),
         dict(name="Katame-no-kata", what=katame.english, href=katame.path, belt=6)], linked_rows=True))
-    kata.cta_line = "Brown Belt’s kata lesson in Tatami covers both, set by set."
+    if kata_steps:
+        kata.sections.append(Section("how-its-done", "How a kata is done", kata_steps))
+    kata.cta_line = "Brown Belt’s kata lessons in Tatami cover both, technique by technique, with kata quizzes."
 
     for d in range(1, 6):
         items = []
@@ -683,6 +718,14 @@ def build_glossary(data):
         if kind not in ("escapes", "combinations"):
             continue
         in_it = mentioned(t["romaji"])
+        # The same strangle from another position ("Katate-jime (uke on all fours)") is a variation, not a
+        # combination or a counter.
+        if kind == "combinations" and len(in_it) == 1 and re.fullmatch(r"[^→]+ \((?!against)[^)]*\)", t["romaji"]) \
+                and " countered " not in t["romaji"]:
+            page = in_it[0]
+            folded_sections.setdefault((page.slug, "variants"), []).append(t)
+            index_rows.append((kind, t["romaji"], t["english"], t["beltId"], f"{page.path}#{slugify(t['romaji'])}"))
+            continue
         href = None
         for page in in_it:
             sid = "combinations"
@@ -842,10 +885,12 @@ def describe(page):
         page.summary = (f"{page.name} is one of the words judo technique names are built from. "
                         f"It means “{meaning}”.")
         description = (f"What {page.name} means in judo names: “{meaning}”. "
-                       f"Every move on the syllabus with {page.name.split(' / ')[0]} in its name, and how to read it.")
+                       f"Every move on the syllabus with {page.name.replace(' / ', ' or ')} in its name, and how to read it.")
         page.cta_line = "It’s in Red Belt’s Name Decoder lesson: the words most technique names are built from."
     elif page.kind == "words":
-        page.summary = f"In judo, {page.name} means “{meaning}”. It’s {page.syllabus_phrase()}."
+        meaning, rest = short_meaning(meaning)
+        page.summary = (f"{page.name} is {page.syllabus_phrase()}." if rest
+                        else f"In judo, {page.name} means “{meaning}”. It’s {page.syllabus_phrase()}.")
         if page.signal:
             page.summary += " It’s also one of the referee’s calls, with a hand signal."
         description = f"What {page.name} means in judo: “{meaning}”. It’s {page.syllabus_phrase()}"
@@ -857,7 +902,10 @@ def describe(page):
         elif page.videos:
             description += ", with the Kodokan’s video."
         else:
-            description += ". From Tatami’s judo glossary, belt by belt."
+            description += "."
+            tail = " From Tatami’s judo glossary, belt by belt."
+            if len(description + tail) <= 160:
+                description += tail
         page.cta_line = f"It’s in the {BELTS[page.belt]} lessons, with quizzes and the belt test."
     else:
         description = {
@@ -869,8 +917,8 @@ def describe(page):
                              "of three, with the Kodokan’s guide and demonstration."),
             "katame-no-kata": ("Katame-no-kata, the Kodokan’s forms of grappling: all 15 holds, strangles and "
                                "armlocks in order, in three sets of five, with the Kodokan’s videos."),
-            "kata": ("What kata are in judo: set patterns of techniques, practised with a partner. Nage-no-kata and "
-                     "Katame-no-kata, set by set."),
+            "kata": ("What kata are in judo: set patterns of attack and defence, practised with a partner. "
+                     "Nage-no-kata, Katame-no-kata and how a kata is done."),
             "dan-grades": ("Judo’s black belt grades, Shodan (1st Dan) to Godan (5th Dan), and how to reach them "
                            "with British Judo: both routes, the exams and the kata."),
         }.get(page.topic if page.topic != "kata" else page.slug, page.summary)
@@ -887,6 +935,12 @@ def describe(page):
                      "nage-no-kata": "Nage-no-kata: the 15 throws, in order | Tatami",
                      "katame-no-kata": "Katame-no-kata: the 15 techniques, in order | Tatami"}.get(page.slug),
         }.get(page.topic) or f"{page.name} | Tatami judo glossary"
+    before = RESPELT.get(page.name)
+    if before and before.lower() != page.name.lower():
+        both = f"{page.name} ({before}): {meaning} | Tatami"
+        title = both if len(both) <= 66 else f"{page.name} ({before}) | Tatami judo glossary"
+        if len(title) > 66:
+            title = f"{page.name} ({before}) | Tatami"
     page.title = title
 
 
@@ -1257,7 +1311,7 @@ def app_facts_block():
         "@type": "MobileApplication", "@id": SITE + "/#app",
         "name": f["trackName"], "alternateName": "Tatami",
         "description": ("Learn judo belt by belt: the techniques, throws, holds, kata and Japanese terms for every "
-                        "grade, with quizzes, belt tests, daily streaks and a map of 24,000+ places to train judo."),
+                        "grade, with quizzes, belt tests, daily streaks and a map of 27,000+ places to train judo."),
         "operatingSystem": f"iOS {f['minimumOsVersion']} or later, Android {ANDROID_MIN} or later",
         "applicationCategory": "EducationalApplication",
         "url": SITE + "/", "installUrl": [f"https://apps.apple.com/app/id{APP_ID}", PLAY_URL],
