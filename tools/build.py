@@ -142,7 +142,7 @@ def slugify(name):
 
 
 def lower_first(text):
-    """"Judo hall" -> "judo hall", but "BJA rules" stays as it is."""
+    """"Judo mat" -> "judo mat", but "BJA rules" stays as it is."""
     if len(text) > 1 and text[0].isupper() and text[1].islower():
         return text[0].lower() + text[1:]
     return text
@@ -400,6 +400,7 @@ def build_glossary(data):
         page.belts.append((t["beltId"], None))
         page.videos = t.get("videos", [])
         page.has_photo = bool(t.get("hasPhoto"))
+        page.example = t.get("example")   # "Kenka means a quarrel: the two grips clash."
         if kind in TECHNIQUE_KINDS:
             page.app_arg = (t["beltId"], r)
         if t.get("kodokanName"):
@@ -440,6 +441,11 @@ def build_glossary(data):
         what = t["english"]
         index_rows.append((kind_of(t), t["romaji"], what, t["beltId"], f"{page.path}#{sid}"))
 
+    # The four grips have pages of their own (2.3.5); Kumi-kata's page lists them.
+    grips = [page_named(n) for n in ("Ai-yotsu", "Kenka-yotsu", "Ryo-eri", "Oku-eri")]
+    page_named("Kumi-kata").sections.append(Section("grips", "Grips on the syllabus", [
+        dict(sid=p.slug, name=p.name, what=p.english, href=p.path) for p in grips if p]))
+
     # The Kodokan 100. One already in the kyu syllabus gets its dan set on its
     # page; the 49 that aren't get pages of their own, at Black Belt.
     family_kind = {"Osaekomi-waza": "holds", "Shime-waza": "armlocks", "Kansetsu-waza": "armlocks"}
@@ -477,7 +483,7 @@ def build_glossary(data):
             page.also.append((before, "a common spelling"))
             by_name.setdefault(before.lower(), page)
 
-    # The words technique names are built from (Red Belt's Name Decoder).
+    # The words technique names are built from (the Name Decoder lessons, Red and Yellow Belt).
     part_meaning = {}   # spelling -> (short meaning, page)
     for t in terms:
         if t.get("topic") != "Name decoder":
@@ -886,7 +892,9 @@ def describe(page):
                         f"It means “{meaning}”.")
         description = (f"What {page.name} means in judo names: “{meaning}”. "
                        f"Every move on the syllabus with {page.name.replace(' / ', ' or ')} in its name, and how to read it.")
-        page.cta_line = "It’s in Red Belt’s Name Decoder lesson: the words most technique names are built from."
+        page.cta_line = (f"It’s in {BELTS[page.belt]}’s Name Decoder lesson: "
+                         + ("the words most technique names are built from." if page.belt == 1
+                            else "the words hold and strangle names are built from."))
     elif page.kind == "words":
         meaning, rest = short_meaning(meaning)
         page.summary = (f"{page.name} is {page.syllabus_phrase()}." if rest
@@ -1095,7 +1103,7 @@ def decode_html(page):
             here = " here" if w.lower() in spellings else ""
             cells.append(f'<a class="part{here}" href="{word_page.path}"><span class="w">{e(w)}</span>'
                          f'<span class="m">{e(short)}</span></a>')
-        so = " ".join(PART_MEANING[w.lower()][0] for w in ps)
+        so = lower_first(move.english)   # its own name: "the scarf hold", not "the scarf hold or lock"
         return (f'<section class="card decode" aria-labelledby="read-title"><h2 class="label" id="read-title">Read a name</h2>'
                 f'<p class="parts">{DOT.join(cells)}</p>'
                 f'<p class="so">So <a href="{move.path}">{e(move.name)}</a> is the {e(so)}.</p></section>')
@@ -1112,10 +1120,10 @@ def decode_html(page):
     label = "Read the name" if complete else "Words in the name"
     meanings = [m[0] for _, m in page.parts if m]
     so = ""
-    # "So O-soto-gari is the major outer reap." Two-word names ("sweep hip") and
+    # "So O-soto-gari is the major outer reaping." Two-word names ("sweep hip") and
     # words with two meanings ("hold or lock") don't read well, so they're left as parts.
     if complete and len(page.parts) >= 3 and not any(" or " in m for m in meanings):
-        so = f'<p class="so">So {e(page.read_as)} is the {e(" ".join(meanings))}.</p>'
+        so = f'<p class="so">So {e(page.read_as)} is the {e(lower_first(page.english))}.</p>'
     if page.read_as != page.name:
         so += f'<p class="so">Read as {e(page.read_as)}, the way the Kodokan writes it.</p>'
     return (f'<section class="card decode" aria-labelledby="read-title"><h2 class="label" id="read-title">{label}</h2>'

@@ -1,39 +1,43 @@
 {
  "/": {
-  "date": "2026-12-25",
-  "hash": "1c8353eb886b1c29"
+  "date": "2026-12-27",
+  "hash": "bf38614ead202e22"
  },
  "/delete-account/": {
   "date": "2026-12-12",
   "hash": "80a17d58367c47d6"
  },
  "/glossary/": {
-  "date": "2026-12-23",
-  "hash": "c71a516766e4b800"
+  "date": "2026-12-27",
+  "hash": "acfbbdfeb59aeb2d"
+ },
+ "/glossary/ai-yotsu/": {
+  "date": "2026-12-27",
+  "hash": "4a6b4136ec7a3b58"
  },
  "/glossary/arm-roll/": {
   "date": "2026-12-11",
   "hash": "9e1dd59e9f238f23"
  },
  "/glossary/ashi-garami/": {
-  "date": "2026-12-23",
-  "hash": "d14305ac59536963"
+  "date": "2026-12-27",
+  "hash": "7c854a1cee0359e3"
  },
  "/glossary/ashi-guruma/": {
-  "date": "2026-12-23",
-  "hash": "15d26682bfe5cb71"
+  "date": "2026-12-27",
+  "hash": "15d71e11c556b0b6"
  },
  "/glossary/ashi/": {
-  "date": "2026-12-23",
-  "hash": "cdc71501f8725603"
+  "date": "2026-12-27",
+  "hash": "16f229013e7f1e75"
  },
  "/glossary/ayumi-ashi/": {
   "date": "2026-12-23",
   "hash": "b180c4708afe92a2"
  },
  "/glossary/barai-harai/": {
-  "date": "2026-12-23",
-  "hash": "30507740da5fc64b"
+  "date": "2026-12-27",
+  "hash": "d3a7aa2665e0864e"
  },
  "/glossary/daki-wakare/": {
   "date": "2026-12-23",
@@ -48,36 +52,48 @@
   "hash": "74521be8ca2fb313"
  },
  "/glossary/do-jime/": {
-  "date": "2026-12-23",
-  "hash": "1e9d58cd6f63ae39"
+  "date": "2026-12-27",
+  "hash": "6082fdb58e6ac58b"
  },
  "/glossary/dojo/": {
-  "date": "2026-12-11",
-  "hash": "75f322239a4ad7fb"
+  "date": "2026-12-27",
+  "hash": "61a72d7e3caaea76"
+ },
+ "/glossary/eri/": {
+  "date": "2026-12-27",
+  "hash": "a36835a2b0ba92ba"
+ },
+ "/glossary/garami/": {
+  "date": "2026-12-27",
+  "hash": "dd2f625ddd7f405d"
  },
  "/glossary/gari-kari/": {
-  "date": "2026-12-23",
-  "hash": "2ebdcb0ced3de766"
+  "date": "2026-12-27",
+  "hash": "4bf89e09b4e9b7d9"
  },
  "/glossary/gatame-katame/": {
-  "date": "2026-12-23",
-  "hash": "7b2caa7c94f33914"
+  "date": "2026-12-27",
+  "hash": "b50dec325847997d"
  },
  "/glossary/goshi-koshi/": {
-  "date": "2026-12-23",
-  "hash": "ebd2a9ed868527dc"
+  "date": "2026-12-27",
+  "hash": "d98ffa0385e097a1"
  },
  "/glossary/gyaku-juji-jime/": {
-  "date": "2026-12-23",
-  "hash": "ee95dec438a21770"
+  "date": "2026-12-27",
+  "hash": "671ae769996423a5"
  },
  "/glossary/hadaka-jime/": {
-  "date": "2026-12-23",
-  "hash": "807bd9c93b0a1141"
+  "date": "2026-12-27",
+  "hash": "e6537aa103d9eb56"
+ },
+ "/glossary/hadaka/": {
+  "date": "2026-12-27",
+  "hash": "e75b64410fe14797"
  },
  "/glossary/hajime/": {
-  "date": "2026-12-11",
-  "hash": "c33ce33132271589"
+  "date": "2026-12-27",
+  "hash": "b00d17c0c4346603"
  },
  "/glossary/hane-goshi-gaeshi/": {
   "date": "2026-12-23",
@@ -92,8 +108,8 @@
   "hash": "20e3bf72b2c4c1f4"
  },
  "/glossary/hansoku-make/": {
-  "date": "2026-12-23",
-  "hash": "73fa0b63e66c1416"
+  "date": "2026-12-27",
+  "hash": "485c043ce504de2b"
  },
  "/glossary/harai-goshi-gaeshi/": {
   "date": "2026-12-23",
@@ -112,16 +128,16 @@
   "hash": "55ff75879d800eb7"
  },
  "/glossary/hidari-shizentai/": {
-  "date": "2026-12-23",
-  "hash": "af1ec7cf85fd5fa6"
+  "date": "2026-12-27",
+  "hash": "23dbcd3c8c365453"
  },
  "/glossary/hiki-wake/": {
-  "date": "2026-12-23",
-  "hash": "b48dae3f469221e9"
+  "date": "2026-12-27",
+  "hash": "069beef079f6f6fb"
  },
  "/glossary/hikikomi-gaeshi/": {
-  "date": "2026-12-11",
-  "hash": "2b7d6ff34c26d4c9"
+  "date": "2026-12-27",
+  "hash": "8328eddbf362b116"
  },
  "/glossary/hiza-gatame/": {
   "date": "2026-12-23",
@@ -136,44 +152,56 @@
   "hash": "7d6f3eda0237a90d"
  },
  "/glossary/ippon/": {
-  "date": "2026-12-11",
-  "hash": "948563f415f02b61"
+  "date": "2026-12-27",
+  "hash": "a6c1e7973a5c886b"
  },
  "/glossary/jigo-hontai/": {
   "date": "2026-12-23",
   "hash": "cabbc0888ea5e4ff"
+ },
+ "/glossary/jime-shime/": {
+  "date": "2026-12-27",
+  "hash": "218cadfe68ebfe06"
  },
  "/glossary/judo-code/": {
   "date": "2026-12-23",
   "hash": "2c002bf406d7b226"
  },
  "/glossary/judogi/": {
-  "date": "2026-12-11",
-  "hash": "3e45b67914abe0d0"
+  "date": "2026-12-27",
+  "hash": "1df43f6d59dba11a"
  },
  "/glossary/judoka/": {
-  "date": "2026-12-11",
-  "hash": "8f0efaf73a8d940a"
+  "date": "2026-12-27",
+  "hash": "9e3ece66c041da29"
  },
  "/glossary/juji-gatame/": {
-  "date": "2026-12-23",
-  "hash": "a02930e56c1c2fc2"
+  "date": "2026-12-27",
+  "hash": "2d205ff8e71f7d6b"
+ },
+ "/glossary/juji/": {
+  "date": "2026-12-27",
+  "hash": "846d3e7af698f6d3"
  },
  "/glossary/kaeshi-waza/": {
-  "date": "2026-12-23",
-  "hash": "9139f50e10fe9807"
+  "date": "2026-12-27",
+  "hash": "9f21a45d92f50a5c"
  },
  "/glossary/kami-shiho-gatame/": {
-  "date": "2026-12-11",
-  "hash": "8302ec0816a76844"
+  "date": "2026-12-27",
+  "hash": "938f607cc4dddf07"
+ },
+ "/glossary/kami/": {
+  "date": "2026-12-27",
+  "hash": "e04dfa9babed4986"
  },
  "/glossary/kani-basami/": {
   "date": "2026-12-23",
   "hash": "3c1c4c0ce1fefae5"
  },
  "/glossary/kansetsu-waza/": {
-  "date": "2026-12-23",
-  "hash": "e0a0fa46752aeafc"
+  "date": "2026-12-27",
+  "hash": "b5cdb8100f524548"
  },
  "/glossary/kata-gatame/": {
   "date": "2026-12-11",
@@ -184,16 +212,16 @@
   "hash": "98ac5940f7308e47"
  },
  "/glossary/kata-ha-jime/": {
-  "date": "2026-12-23",
-  "hash": "0659f58e040c4a99"
+  "date": "2026-12-27",
+  "hash": "3ff2b91501143e51"
  },
  "/glossary/kata-juji-jime/": {
-  "date": "2026-12-23",
-  "hash": "1cad2e2ec04a3777"
+  "date": "2026-12-27",
+  "hash": "fc6b28363449ac9a"
  },
  "/glossary/kata-te-jime/": {
-  "date": "2026-12-23",
-  "hash": "e73feb16c8976cce"
+  "date": "2026-12-27",
+  "hash": "10508dc875faa07e"
  },
  "/glossary/kata/": {
   "date": "2026-12-23",
@@ -207,65 +235,77 @@
   "date": "2026-12-23",
   "hash": "f2809dc673024b98"
  },
+ "/glossary/kenka-yotsu/": {
+  "date": "2026-12-27",
+  "hash": "b0067217c918c801"
+ },
  "/glossary/kesa-gatame/": {
-  "date": "2026-12-23",
-  "hash": "6f76534318e7936e"
+  "date": "2026-12-27",
+  "hash": "6b1792d60c49e37c"
+ },
+ "/glossary/kesa/": {
+  "date": "2026-12-27",
+  "hash": "c745b83f15d96dc3"
  },
  "/glossary/kibisu-gaeshi/": {
-  "date": "2026-12-11",
-  "hash": "9594755a76aaaac4"
+  "date": "2026-12-27",
+  "hash": "e41a68b63707ce8c"
  },
  "/glossary/ko-soto-gake/": {
   "date": "2026-12-23",
   "hash": "dc5222893580d6ab"
  },
  "/glossary/ko-soto-gari/": {
-  "date": "2026-12-23",
-  "hash": "6ff9fc66b5d1d691"
+  "date": "2026-12-27",
+  "hash": "0d15b2bfc3d5b7ed"
  },
  "/glossary/ko-uchi-gaeshi/": {
   "date": "2026-12-11",
   "hash": "c63edd18e7acb3c7"
  },
  "/glossary/ko-uchi-gake-maki-komi/": {
-  "date": "2026-12-23",
-  "hash": "277855d793ee2cda"
+  "date": "2026-12-27",
+  "hash": "74d8501b761e9256"
  },
  "/glossary/ko-uchi-gari/": {
-  "date": "2026-12-23",
-  "hash": "291858d6ab225942"
+  "date": "2026-12-27",
+  "hash": "a56332b051a73ef6"
  },
  "/glossary/ko/": {
-  "date": "2026-12-11",
-  "hash": "4db4d6f93a9679b5"
+  "date": "2026-12-27",
+  "hash": "41bd4d283f121ae0"
  },
  "/glossary/kodokan-100/": {
-  "date": "2026-12-23",
-  "hash": "7fecaf7bf27e394e"
+  "date": "2026-12-27",
+  "hash": "5befb6fe8fb184a5"
  },
  "/glossary/koshi-guruma/": {
-  "date": "2026-12-23",
-  "hash": "620585f6d1d330b8"
+  "date": "2026-12-27",
+  "hash": "e890b4e78bd6cbe4"
  },
  "/glossary/koshi-jime/": {
-  "date": "2026-12-23",
-  "hash": "1570a0381a1f7e76"
+  "date": "2026-12-27",
+  "hash": "fbf49ffb7e065133"
  },
  "/glossary/kuchiki-taoshi/": {
   "date": "2026-12-11",
   "hash": "aaf1cb8edb79736b"
  },
  "/glossary/kumi-kata/": {
-  "date": "2026-12-23",
-  "hash": "927e022146fa57a0"
+  "date": "2026-12-27",
+  "hash": "5220162472a9563a"
  },
  "/glossary/kuzure-kami-shiho-gatame/": {
-  "date": "2026-12-11",
-  "hash": "a3d864f4fe3e6a8c"
+  "date": "2026-12-27",
+  "hash": "0dcca09ca4c9ed19"
  },
  "/glossary/kuzure-kesa-gatame/": {
-  "date": "2026-12-11",
-  "hash": "30421474b015b0b3"
+  "date": "2026-12-27",
+  "hash": "246a3dc2177225cf"
+ },
+ "/glossary/kuzure/": {
+  "date": "2026-12-27",
+  "hash": "d10ce31ddc3abcf9"
  },
  "/glossary/kyoshi/": {
   "date": "2026-12-23",
@@ -284,24 +324,24 @@
   "hash": "14df399284aaf802"
  },
  "/glossary/maitta/": {
-  "date": "2026-12-23",
-  "hash": "9f82eb5614f05c85"
+  "date": "2026-12-27",
+  "hash": "0ddd4fdbb62bb62b"
  },
  "/glossary/makikomi/": {
   "date": "2026-12-23",
   "hash": "ac2b2e16506669ad"
  },
  "/glossary/matte/": {
-  "date": "2026-12-11",
-  "hash": "33fd9d2354e3eb09"
+  "date": "2026-12-27",
+  "hash": "67187802a19dda54"
  },
  "/glossary/migi-shizentai/": {
-  "date": "2026-12-23",
-  "hash": "a059cba2189a18ed"
+  "date": "2026-12-27",
+  "hash": "0c1d2d175bb8412d"
  },
  "/glossary/morote-eri-seoi-nage/": {
-  "date": "2026-12-23",
-  "hash": "01a9eabb4cdb8b47"
+  "date": "2026-12-27",
+  "hash": "8f5e6d31c0ecfd16"
  },
  "/glossary/morote-gari/": {
   "date": "2026-12-11",
@@ -312,24 +352,24 @@
   "hash": "0cc9277a569e53ca"
  },
  "/glossary/mune-gatame/": {
-  "date": "2026-12-23",
-  "hash": "67036ab1605433ff"
+  "date": "2026-12-27",
+  "hash": "a5a2733e617b5ea4"
  },
  "/glossary/nage-komi/": {
-  "date": "2026-12-23",
-  "hash": "82da869505cde8de"
+  "date": "2026-12-27",
+  "hash": "48cf97212dc8a5ea"
  },
  "/glossary/nage-no-kata/": {
   "date": "2026-12-23",
   "hash": "0ed41684e3f85e66"
  },
  "/glossary/nage/": {
-  "date": "2026-12-11",
-  "hash": "5e44a956d1b6d77d"
+  "date": "2026-12-27",
+  "hash": "cc7a0587656d728f"
  },
  "/glossary/nami-juji-jime/": {
-  "date": "2026-12-23",
-  "hash": "434dc50c64039bc8"
+  "date": "2026-12-27",
+  "hash": "32bf81900079da64"
  },
  "/glossary/ne-waza/": {
   "date": "2026-12-23",
@@ -348,8 +388,8 @@
   "hash": "555ca9a3ab93c15c"
  },
  "/glossary/o-soto-gari/": {
-  "date": "2026-12-23",
-  "hash": "9b55ba03bba2d2ad"
+  "date": "2026-12-27",
+  "hash": "fbf752e82fa307b8"
  },
  "/glossary/o-soto-guruma/": {
   "date": "2026-12-23",
@@ -360,92 +400,104 @@
   "hash": "af8aa4e2794fd227"
  },
  "/glossary/o-uchi-gaeshi/": {
-  "date": "2026-12-23",
-  "hash": "c0805852d2660d62"
+  "date": "2026-12-27",
+  "hash": "e5e640fbc440189e"
  },
  "/glossary/o-uchi-gari/": {
-  "date": "2026-12-23",
-  "hash": "533753a519d127a7"
+  "date": "2026-12-27",
+  "hash": "02fe5c9422821ead"
  },
  "/glossary/o/": {
-  "date": "2026-12-23",
-  "hash": "0659a2fa167f2e16"
+  "date": "2026-12-27",
+  "hash": "a7c42b28d7c8a56f"
  },
  "/glossary/obi-otoshi/": {
   "date": "2026-12-11",
   "hash": "7ed4414850583e01"
  },
  "/glossary/obi-tori-gaeshi/": {
-  "date": "2026-12-11",
-  "hash": "e81931eee3d4caea"
+  "date": "2026-12-27",
+  "hash": "f08f15d024bc6004"
  },
  "/glossary/obi/": {
-  "date": "2026-12-11",
-  "hash": "476b67031cb6a7ea"
+  "date": "2026-12-27",
+  "hash": "2d7de8cddd006820"
+ },
+ "/glossary/oku-eri/": {
+  "date": "2026-12-27",
+  "hash": "f6b28869b959eb12"
  },
  "/glossary/okuri-ashi-barai/": {
   "date": "2026-12-23",
   "hash": "28253f90544f583e"
  },
  "/glossary/okuri-eri-jime/": {
-  "date": "2026-12-23",
-  "hash": "b7da1447473376eb"
+  "date": "2026-12-27",
+  "hash": "cff590f3e5e3eed1"
  },
  "/glossary/on-the-mat/": {
   "date": "2026-12-11",
   "hash": "6e377a1777b4487b"
  },
  "/glossary/osaekomi-waza/": {
-  "date": "2026-12-23",
-  "hash": "42849b7d9df3032b"
+  "date": "2026-12-27",
+  "hash": "c5ff949b9be4b27e"
  },
  "/glossary/osaekomi/": {
-  "date": "2026-12-11",
-  "hash": "cdb999d1f283a736"
+  "date": "2026-12-27",
+  "hash": "84b7302786001133"
  },
  "/glossary/osoto-otoshi/": {
   "date": "2026-12-23",
   "hash": "df58738b1e60bafb"
  },
  "/glossary/otoshi/": {
-  "date": "2026-12-23",
-  "hash": "681b3bd75d3caaf8"
+  "date": "2026-12-27",
+  "hash": "95cbca42c692423d"
  },
  "/glossary/randori/": {
-  "date": "2026-12-11",
-  "hash": "83292f307d0a0a35"
+  "date": "2026-12-27",
+  "hash": "e0c7f90b3bfa1878"
  },
  "/glossary/referee-signals/": {
   "date": "2026-12-11",
   "hash": "5248d732eb936b97"
  },
  "/glossary/rei/": {
-  "date": "2026-12-11",
-  "hash": "1ba6c5c222bba7f2"
+  "date": "2026-12-27",
+  "hash": "242dbe566cbbc454"
  },
  "/glossary/renraku-waza/": {
-  "date": "2026-12-23",
-  "hash": "8302d1384e845351"
+  "date": "2026-12-27",
+  "hash": "eeb19240e486877a"
  },
  "/glossary/renzoku-waza/": {
-  "date": "2026-12-23",
-  "hash": "b2973400e5d0edf3"
+  "date": "2026-12-27",
+  "hash": "280bf3ceff0c9b67"
+ },
+ "/glossary/ryo-eri/": {
+  "date": "2026-12-27",
+  "hash": "aeb6d331f4f14a68"
  },
  "/glossary/ryote-jime/": {
-  "date": "2026-12-23",
-  "hash": "581156b28b9e0afa"
+  "date": "2026-12-27",
+  "hash": "59cfe43ff323c70c"
  },
  "/glossary/san-gaku-gatame/": {
-  "date": "2026-12-23",
-  "hash": "6cfe5cbf77cb57c1"
+  "date": "2026-12-27",
+  "hash": "0de5da0908363978"
  },
  "/glossary/san-gaku-jime/": {
-  "date": "2026-12-23",
-  "hash": "8880492947d4258e"
+  "date": "2026-12-27",
+  "hash": "49759c53ca883218"
  },
  "/glossary/san-gaku-osae-gatame/": {
-  "date": "2026-12-23",
-  "hash": "91e312181f66aca6"
+  "date": "2026-12-27",
+  "hash": "d55d6206aafe55c2"
+ },
+ "/glossary/sankaku/": {
+  "date": "2026-12-27",
+  "hash": "92a9bbee26ea5cb9"
  },
  "/glossary/sasae-tsuri-komi-ashi/": {
   "date": "2026-12-23",
@@ -456,12 +508,16 @@
   "hash": "730d55ced641f4cf"
  },
  "/glossary/seoi/": {
-  "date": "2026-12-11",
-  "hash": "6a3286749cf1356e"
+  "date": "2026-12-27",
+  "hash": "5d67244bec83a253"
  },
  "/glossary/shido/": {
-  "date": "2026-12-23",
-  "hash": "f186a43a199aa4d6"
+  "date": "2026-12-27",
+  "hash": "8c2f0f6016a8d6b3"
+ },
+ "/glossary/shiho/": {
+  "date": "2026-12-27",
+  "hash": "1bc4693b0b4244c5"
  },
  "/glossary/shikko/": {
   "date": "2026-12-23",
@@ -480,28 +536,28 @@
   "hash": "5cbb0a2d213d7dd0"
  },
  "/glossary/sode-guruma-jime/": {
-  "date": "2026-12-23",
-  "hash": "a209912f83f7a6aa"
+  "date": "2026-12-27",
+  "hash": "087223af3242db7e"
  },
  "/glossary/sode-tsuri-komi-goshi/": {
-  "date": "2026-12-23",
-  "hash": "1695c386b509d61f"
+  "date": "2026-12-27",
+  "hash": "a07bbc2d32228fbd"
  },
  "/glossary/soto-maki-komi/": {
   "date": "2026-12-23",
   "hash": "be1d182dee18c4ed"
  },
  "/glossary/soto/": {
-  "date": "2026-12-23",
-  "hash": "3b4cf0b38b482023"
+  "date": "2026-12-27",
+  "hash": "cc161e41eaa1ec59"
  },
  "/glossary/sukui-nage/": {
   "date": "2026-12-11",
   "hash": "67ba5ac7f3d70bc2"
  },
  "/glossary/sumi-gaeshi/": {
-  "date": "2026-12-23",
-  "hash": "e7eacfb0ce1f742e"
+  "date": "2026-12-27",
+  "hash": "0b54f1910f5b2958"
  },
  "/glossary/sumi-otoshi/": {
   "date": "2026-12-11",
@@ -512,12 +568,12 @@
   "hash": "82664060e433f0af"
  },
  "/glossary/tachi-rei/": {
-  "date": "2026-12-11",
-  "hash": "4f0e0d3577bbad20"
+  "date": "2026-12-27",
+  "hash": "3ec177b73ee1bfc8"
  },
  "/glossary/tachi-waza/": {
-  "date": "2026-12-23",
-  "hash": "88fc578a1a152ae6"
+  "date": "2026-12-27",
+  "hash": "15fd44182704f7a1"
  },
  "/glossary/tai-otoshi/": {
   "date": "2026-12-23",
@@ -528,28 +584,32 @@
   "hash": "4902032faddd2e48"
  },
  "/glossary/tatami/": {
-  "date": "2026-12-11",
-  "hash": "438b0fb7e78b59ff"
+  "date": "2026-12-27",
+  "hash": "149a220631bd705e"
  },
  "/glossary/tate-shiho-gatame/": {
-  "date": "2026-12-11",
-  "hash": "7e5bdc9cb3e1632d"
+  "date": "2026-12-27",
+  "hash": "0a06cb1acc512637"
+ },
+ "/glossary/tate/": {
+  "date": "2026-12-27",
+  "hash": "b3ac5629091a462a"
  },
  "/glossary/tawara-gaeshi/": {
-  "date": "2026-12-11",
-  "hash": "45e4764559e62839"
+  "date": "2026-12-27",
+  "hash": "e63609b41b0549fe"
  },
  "/glossary/toketa/": {
-  "date": "2026-12-11",
-  "hash": "716c3cb53aa5b013"
+  "date": "2026-12-27",
+  "hash": "4ede92a86034cba2"
  },
  "/glossary/tomoe-nage/": {
-  "date": "2026-12-23",
-  "hash": "a3ee19d54abfb571"
+  "date": "2026-12-27",
+  "hash": "1bdd83bdcb988790"
  },
  "/glossary/tori/": {
-  "date": "2026-12-11",
-  "hash": "985eba4500cb4dc7"
+  "date": "2026-12-27",
+  "hash": "15452a9aab55030b"
  },
  "/glossary/tsubame-gaeshi/": {
   "date": "2026-12-23",
@@ -560,8 +620,8 @@
   "hash": "f87da67fdfe3e54d"
  },
  "/glossary/tsukkomi-jime/": {
-  "date": "2026-12-23",
-  "hash": "3543ae0145e382d6"
+  "date": "2026-12-27",
+  "hash": "d9413646fdeb1dfe"
  },
  "/glossary/tsuri-goshi/": {
   "date": "2026-12-23",
@@ -580,8 +640,8 @@
   "hash": "7a329fa2ea78810a"
  },
  "/glossary/uchi-mata-makikomi/": {
-  "date": "2026-12-23",
-  "hash": "8fa0d42fe9d6e28a"
+  "date": "2026-12-27",
+  "hash": "cef0f5c4e6de8600"
  },
  "/glossary/uchi-mata-sukashi/": {
   "date": "2026-12-11",
@@ -592,36 +652,40 @@
   "hash": "9c9f0f55a446b1a8"
  },
  "/glossary/uchi/": {
-  "date": "2026-12-11",
-  "hash": "e7f8437dcb2b3eb5"
+  "date": "2026-12-27",
+  "hash": "6987633c0db1bc07"
  },
  "/glossary/ude-garami/": {
-  "date": "2026-12-23",
-  "hash": "bfa08cbfbd4bd022"
+  "date": "2026-12-27",
+  "hash": "96683422674e6add"
  },
  "/glossary/ude-gatame/": {
-  "date": "2026-12-23",
-  "hash": "c872b364a76b8a9b"
+  "date": "2026-12-27",
+  "hash": "a2b6ca82a79bdd61"
  },
  "/glossary/ude-hishigi-ashi-gatame/": {
-  "date": "2026-12-23",
-  "hash": "73fbe9c513daa8bb"
+  "date": "2026-12-27",
+  "hash": "7ac98115351f3b40"
  },
  "/glossary/ude-hishigi-hara-gatame/": {
-  "date": "2026-12-23",
-  "hash": "4e0161962fcd8189"
+  "date": "2026-12-27",
+  "hash": "bf83ba4d6994ef2c"
  },
  "/glossary/ude-hishigi-te-gatame/": {
-  "date": "2026-12-23",
-  "hash": "35a8964961c7dfc7"
+  "date": "2026-12-27",
+  "hash": "d49e3fbec69c256a"
+ },
+ "/glossary/ude/": {
+  "date": "2026-12-27",
+  "hash": "ed995df53464b192"
  },
  "/glossary/uke/": {
-  "date": "2026-12-11",
-  "hash": "1fae02e194e6184c"
+  "date": "2026-12-27",
+  "hash": "b778af31dec8499c"
  },
  "/glossary/ukemi/": {
-  "date": "2026-12-23",
-  "hash": "51e71494f07c2350"
+  "date": "2026-12-27",
+  "hash": "9e21dde04efb8652"
  },
  "/glossary/uki-gatame/": {
   "date": "2026-12-11",
@@ -632,32 +696,32 @@
   "hash": "69752b2175f681d7"
  },
  "/glossary/uki-otoshi/": {
-  "date": "2026-12-23",
-  "hash": "28eb213bfa7ece85"
+  "date": "2026-12-27",
+  "hash": "bad0274a194b892e"
  },
  "/glossary/uki-waza/": {
   "date": "2026-12-23",
   "hash": "4b3951fa40f7d810"
  },
  "/glossary/uki/": {
-  "date": "2026-12-11",
-  "hash": "4c77be4ca02e7f8d"
+  "date": "2026-12-27",
+  "hash": "e46b0dccc913dbcf"
  },
  "/glossary/ura-gatame/": {
   "date": "2026-12-11",
   "hash": "f05252c3159159bd"
  },
  "/glossary/ura-nage/": {
-  "date": "2026-12-23",
-  "hash": "4ace15ba85685ecf"
+  "date": "2026-12-27",
+  "hash": "defdf7d8c7f245c1"
  },
  "/glossary/ushiro-goshi/": {
-  "date": "2026-12-23",
-  "hash": "a187399855033656"
+  "date": "2026-12-27",
+  "hash": "f5a67b56d0daa767"
  },
  "/glossary/ushiro-kesa-gatame/": {
-  "date": "2026-12-11",
-  "hash": "7b6d6a66121a26a8"
+  "date": "2026-12-27",
+  "hash": "5871164654acf733"
  },
  "/glossary/ushiro-ukemi/": {
   "date": "2026-12-23",
@@ -672,56 +736,60 @@
   "hash": "195eb79e8bdab4dd"
  },
  "/glossary/waza-ari-awasete-ippon/": {
-  "date": "2026-12-23",
-  "hash": "18b53538c1b8098f"
+  "date": "2026-12-27",
+  "hash": "077fb18389672bc3"
  },
  "/glossary/waza-ari/": {
-  "date": "2026-12-11",
-  "hash": "ff030f438785d7bc"
+  "date": "2026-12-27",
+  "hash": "466b3624cb55d578"
  },
  "/glossary/yama-arashi/": {
   "date": "2026-12-11",
   "hash": "0529f4c5973de447"
  },
  "/glossary/yoko-gake/": {
-  "date": "2026-12-23",
-  "hash": "1a898302142995ca"
+  "date": "2026-12-27",
+  "hash": "b68c1e7031f16b85"
  },
  "/glossary/yoko-guruma/": {
-  "date": "2026-12-23",
-  "hash": "72c826d5a4c2a4f9"
+  "date": "2026-12-27",
+  "hash": "c07c675062789468"
  },
  "/glossary/yoko-otoshi/": {
-  "date": "2026-12-23",
-  "hash": "72a5da5da3ece168"
+  "date": "2026-12-27",
+  "hash": "166d0902c92d1d19"
  },
  "/glossary/yoko-shiho-gatame/": {
-  "date": "2026-12-11",
-  "hash": "1b60725d20ea4e27"
+  "date": "2026-12-27",
+  "hash": "5a4537437dd29681"
  },
  "/glossary/yoko-sutemi-waza/": {
   "date": "2026-12-23",
   "hash": "11770a848e3cfbb9"
  },
  "/glossary/yoko-tomoe-nage/": {
-  "date": "2026-12-23",
-  "hash": "96ef4838fd21d952"
+  "date": "2026-12-27",
+  "hash": "a786def4fd03adc1"
  },
  "/glossary/yoko-ukemi/": {
-  "date": "2026-12-23",
-  "hash": "5d0b24f5793c6cff"
+  "date": "2026-12-27",
+  "hash": "8c871bfa87814988"
  },
  "/glossary/yoko-wakare/": {
-  "date": "2026-12-23",
-  "hash": "312e184ad6b5b3b2"
+  "date": "2026-12-27",
+  "hash": "62911ee640eb77b3"
+ },
+ "/glossary/yoko/": {
+  "date": "2026-12-27",
+  "hash": "6ff64934c7023cd9"
  },
  "/glossary/za-rei/": {
-  "date": "2026-12-11",
-  "hash": "a5397fb466a73135"
+  "date": "2026-12-27",
+  "hash": "2f3b67e91a08d308"
  },
  "/glossary/zori/": {
-  "date": "2026-12-11",
-  "hash": "6d5a00fbd1d1f9b8"
+  "date": "2026-12-27",
+  "hash": "6cb167f65cff1110"
  },
  "/kafeel/": {
   "date": "2026-12-23",
@@ -736,15 +804,15 @@
   "hash": "472d2bda9414bea6"
  },
  "/privacy/": {
-  "date": "2026-12-25",
-  "hash": "c15d1d7612771b91"
+  "date": "2026-12-27",
+  "hash": "47cb32ee27419bdd"
  },
  "/support/": {
   "date": "2026-12-11",
   "hash": "be5b8925c2734aee"
  },
  "/terms/": {
-  "date": "2026-12-12",
-  "hash": "cb9cbb9210d75854"
+  "date": "2026-12-27",
+  "hash": "92ffcb902f7c67ae"
  }
 }

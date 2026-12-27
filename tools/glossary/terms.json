@@ -1168,6 +1168,8 @@
    ]
   },
   {
+   "appBeltId": 6,
+   "appName": "Hikikomi-gaeshi",
    "dan": 3,
    "english": "Pulling-in reversal",
    "explainOnly": false,
@@ -2077,18 +2079,18 @@
    ]
   }
  ],
- "source": "Tatami/Content at 0d01540 2026-12-23",
+ "source": "Tatami/Content at dce6970 2026-12-27",
  "terms": [
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Judo hall",
+   "english": "Where you train",
    "romaji": "Dojo"
   },
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Dojo mat",
+   "english": "Judo mat",
    "romaji": "Tatami"
   },
   {
@@ -2106,13 +2108,13 @@
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Judo footwear",
+   "english": "Sandals worn off the mat",
    "romaji": "Zori"
   },
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Judo practitioner",
+   "english": "Someone who does judo",
    "romaji": "Judoka"
   },
   {
@@ -2156,19 +2158,19 @@
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Free practice",
+   "english": "Sparring, or free practice",
    "romaji": "Randori"
   },
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Person doing the attack",
+   "english": "The partner doing the throw or hold",
    "romaji": "Tori"
   },
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Person being attacked",
+   "english": "The partner being thrown or held",
    "romaji": "Uke"
   },
   {
@@ -2186,7 +2188,7 @@
   {
    "beltId": 1,
    "category": "Terminology",
-   "english": "Holding",
+   "english": "Hold is on",
    "romaji": "Osaekomi"
   },
   {
@@ -2328,7 +2330,6 @@
    "beltId": 1,
    "category": "Holds",
    "english": "Chest hold",
-   "hasPhoto": true,
    "romaji": "Mune-gatame"
   },
   {
@@ -2352,7 +2353,6 @@
    "beltId": 1,
    "category": "Transitions",
    "english": "Advancing foot sweep into chest hold",
-   "hasPhoto": true,
    "romaji": "De-ashi-harai → Mune-gatame",
    "videos": [
     {
@@ -2675,6 +2675,7 @@
    "beltId": 2,
    "category": "Terminology",
    "english": "Gripping",
+   "example": "Four to know: ai-yotsu, kenka-yotsu, ryo-eri and oku-eri.",
    "romaji": "Kumi-kata",
    "videos": [
     {
@@ -2686,26 +2687,30 @@
   {
    "beltId": 2,
    "category": "Terminology",
-   "english": "Engagement position – right vs right",
-   "romaji": "Kumi-kata (right against right)"
+   "english": "Same grip: right against right",
+   "example": "Left against left is ai-yotsu too.",
+   "romaji": "Ai-yotsu"
   },
   {
    "beltId": 2,
    "category": "Terminology",
-   "english": "Engagement position – right vs left",
-   "romaji": "Kumi-kata (right against left)"
+   "english": "Opposite grips: right against left",
+   "example": "Kenka means a quarrel: the two grips clash.",
+   "romaji": "Kenka-yotsu"
   },
   {
    "beltId": 2,
    "category": "Terminology",
-   "english": "Gripping both lapels",
-   "romaji": "Kumi-kata (double lapel)"
+   "english": "Double lapel grip",
+   "example": "Ryo means both, and eri the collar or lapel.",
+   "romaji": "Ryo-eri"
   },
   {
    "beltId": 2,
    "category": "Terminology",
-   "english": "Gripping high on the collar, behind the neck",
-   "romaji": "Kumi-kata (high collar)"
+   "english": "High collar grip, behind the neck",
+   "example": "Oku means deep, and eri the collar or lapel.",
+   "romaji": "Oku-eri"
   },
   {
    "beltId": 2,
@@ -2716,7 +2721,7 @@
   {
    "beltId": 2,
    "category": "Terminology",
-   "english": "Right natural posture",
+   "english": "Natural posture, right foot forward",
    "romaji": "Migi-shizen-tai",
    "videos": [
     {
@@ -2728,7 +2733,7 @@
   {
    "beltId": 2,
    "category": "Terminology",
-   "english": "Left natural posture",
+   "english": "Natural posture, left foot forward",
    "romaji": "Hidari-shizen-tai",
    "videos": [
     {
@@ -3059,7 +3064,7 @@
   {
    "beltId": 3,
    "category": "Terminology",
-   "english": "Two waza-ari scores ippon",
+   "english": "Two waza-ari make ippon",
    "romaji": "Waza-ari-awasete-ippon"
   },
   {
@@ -3295,7 +3300,7 @@
   {
    "beltId": 4,
    "category": "Terminology",
-   "english": "Combinations in same direction",
+   "english": "Combinations in the same direction",
    "romaji": "Renzoku-waza"
   },
   {
@@ -3556,7 +3561,7 @@
   {
    "beltId": 5,
    "category": "Terminology",
-   "english": "Free practice / sparring",
+   "english": "Sparring, or free practice",
    "romaji": "Randori (Blue Belt)"
   },
   {
@@ -3722,8 +3727,11 @@
   {
    "beltId": 6,
    "category": "Throws",
-   "english": "When uke bends forward, reach over the back to the belt, fall back and flip uke over. The Kodokan calls this Hikikomi-gaeshi",
-   "romaji": "Sumi-gaeshi (belt grip)",
+   "english": "Pulling-in reversal",
+   "example": "When uke bends forward, reach over the back to the belt, fall back and flip uke over. British Judo's grading guide counts it as a kind of Sumi-gaeshi.",
+   "hasPhoto": true,
+   "kodokanName": "Hikikomi-gaeshi",
+   "romaji": "Hikikomi-gaeshi",
    "videos": [
     {
      "title": "Kodokan video",
@@ -4104,6 +4112,110 @@
    "english": "Hold or lock",
    "example": "Kesa-gatame is the scarf hold and Juji-gatame the cross armlock. Katame-waza are the grappling techniques.",
    "romaji": "Gatame / Katame",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Scarf",
+   "example": "Kesa-gatame is the scarf hold. A kesa is the robe a Buddhist monk wears across one shoulder.",
+   "romaji": "Kesa",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Four quarters (four corners)",
+   "example": "Yoko-shiho-gatame, Kami-shiho-gatame and Tate-shiho-gatame are the four quarters holds.",
+   "romaji": "Shiho",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Side",
+   "example": "In Yoko-shiho-gatame you hold uke from the side. Throws use it too: Yoko-guruma is the side wheel.",
+   "romaji": "Yoko",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Upper (top)",
+   "example": "In Kami-shiho-gatame you hold uke from above their head.",
+   "romaji": "Kami",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Lengthwise (vertical)",
+   "example": "In Tate-shiho-gatame you sit astride uke, your body in line with theirs.",
+   "romaji": "Tate",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Broken (a variation)",
+   "example": "Kuzure-kesa-gatame, the broken scarf hold, is a variation of Kesa-gatame.",
+   "romaji": "Kuzure",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Strangle (choke)",
+   "example": "Shime-waza are the strangles. Inside a name the Sh becomes a J: Hadaka-jime.",
+   "romaji": "Jime / Shime",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Naked",
+   "example": "Hadaka-jime, the naked strangle, needs no grip on the judogi. BJJ calls it the rear naked choke.",
+   "romaji": "Hadaka",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Collar",
+   "example": "Okuri-eri-jime is the sliding collar strangle.",
+   "romaji": "Eri",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Cross",
+   "example": "Juji-gatame is the cross armlock, and Nami-juji-jime the normal cross strangle.",
+   "romaji": "Juji",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Triangle",
+   "example": "In Sankaku-jime, the triangular strangle, your legs make the triangle.",
+   "romaji": "Sankaku",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Arm",
+   "example": "Ude-gatame is the straight armlock.",
+   "romaji": "Ude",
+   "topic": "Name decoder"
+  },
+  {
+   "beltId": 2,
+   "category": "Judo Knowledge",
+   "english": "Entangled",
+   "example": "Ude-garami is the entangled armlock, done on a bent arm.",
+   "romaji": "Garami",
    "topic": "Name decoder"
   },
   {
