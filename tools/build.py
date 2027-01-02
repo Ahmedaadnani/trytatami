@@ -1323,7 +1323,7 @@ def app_facts_block():
         "operatingSystem": f"iOS {f['minimumOsVersion']} or later, Android {ANDROID_MIN} or later",
         "applicationCategory": "EducationalApplication",
         "url": SITE + "/", "installUrl": [f"https://apps.apple.com/app/id{APP_ID}", PLAY_URL],
-        "image": SITE + "/assets/icon.png", "inLanguage": "en",
+        "image": SITE + "/assets/icon.png", "inLanguage": ["en", "de", "fr", "es", "it", "nl", "pt-BR"],
         "offers": {"@type": "Offer", "price": str(f["price"]), "priceCurrency": f["currency"]},
         "author": {"@type": "Organization", "name": "Kuzushi Technologies Limited", "url": SITE + "/"},
         "sameAs": ["https://apps.apple.com/app/id" + APP_ID, PLAY_URL, "https://www.instagram.com/trytatami/",

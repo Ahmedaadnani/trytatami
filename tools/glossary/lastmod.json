@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-28",
-  "hash": "9d7b57e2c89a7ceb"
+  "date": "2027-01-02",
+  "hash": "fdee7e48951366b1"
  },
  "/delete-account/": {
   "date": "2026-12-12",
@@ -804,15 +804,15 @@
   "hash": "472d2bda9414bea6"
  },
  "/privacy/": {
-  "date": "2026-12-27",
-  "hash": "47cb32ee27419bdd"
+  "date": "2027-01-02",
+  "hash": "529a4df076ac2f8f"
  },
  "/support/": {
-  "date": "2026-12-11",
-  "hash": "be5b8925c2734aee"
+  "date": "2027-01-02",
+  "hash": "afd9d1f949f0a843"
  },
  "/terms/": {
-  "date": "2026-12-27",
-  "hash": "92ffcb902f7c67ae"
+  "date": "2027-01-02",
+  "hash": "d048c23a22085b1e"
  }
 }
